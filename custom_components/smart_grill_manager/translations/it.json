@@ -1,0 +1,100 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Scegli il tipo di affumicatore",
+        "description": "Crea un dispositivo per ogni affumicatore. Scegli a caldo per cuocere o a freddo per affumicare senza cuocere. Se li hai entrambi, aggiungili come due dispositivi.",
+        "data": {
+          "name": "Nome dell'affumicatore",
+          "mode": "Modalità di affumicatura"
+        }
+      },
+      "entities": {
+        "title": "Sensori dell'affumicatore a caldo",
+        "description": "Solo il sensore della camera è obbligatorio. Aggiungi le sonde per la carne se le hai.",
+        "data": {
+          "chamber_sensor": "Sensore di temperatura della camera",
+          "meat_sensors": "Sonde per la carne (facoltativo)"
+        }
+      },
+      "outputs": {
+        "title": "Interruttori (facoltativo)",
+        "description": "Lascia vuoto per il solo monitoraggio. Il controllo automatico richiede questi interruttori.",
+        "data": {
+          "heater": "Interruttore del riscaldatore",
+          "smoke_relay": "Interruttore del generatore di fumo",
+          "fan": "Interruttore della ventola"
+        }
+      },
+      "entities_cold": {
+        "title": "Sensori dell'affumicatore a freddo",
+        "description": "Solo il sensore della camera è obbligatorio. Aggiungi un sensore del fumo se lo hai.",
+        "data": {
+          "chamber_sensor": "Sensore di temperatura della camera",
+          "smoke_sensor": "Sensore di temperatura del fumo (facoltativo)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Impostazioni di funzionamento",
+        "description": "Impostazioni di questo affumicatore a caldo. Temperature in °C; durate in minuti.",
+        "data": {
+          "chamber_target": "Temperatura obiettivo della camera",
+          "meat_target": "Obiettivo al cuore della carne (°C)",
+          "chamber_min": "Temperatura minima della camera (°C)",
+          "chamber_max": "Temperatura massima della camera (°C)",
+          "cook_duration": "Durata di cottura (minuti; 0 disattiva)",
+          "smoke_duration": "Durata del fumo (minuti; 0 disattiva)",
+          "rest_duration": "Durata del riposo (minuti; 0 disattiva)",
+          "notify_temperature": "Allarmi di temperatura",
+          "notify_stage": "Messaggi di cambio fase",
+          "notify_relay": "Messaggi di cambio interruttore",
+          "notify_sensor": "Allarmi dei sensori",
+          "heater_hysteresis": "Isteresi del riscaldatore (°C)",
+          "charcoal_reminder_enabled": "Attiva promemoria carbone",
+          "charcoal_burn_minutes": "Durata prevista per carica di carbone (minuti)",
+          "charcoal_warning_minutes": "Avvisa questi minuti prima della ricarica",
+          "stale_minutes": "Timeout sensore bloccato (minuti; 0 disattiva)",
+          "stall_alert": "Avviso di stallo della carne",
+          "stall_minutes": "Finestra di stallo (minuti)",
+          "stall_rise": "Intervallo di temperatura dello stallo (°C)",
+          "notify_cook_events": "Messaggi di avvio, arresto, reset e fine",
+          "notify_services": "Servizi di notifica",
+          "planned_cook_minutes": "Tempo di cottura previsto (minuti)",
+          "preheat_minutes": "Tempo di preriscaldamento (minuti)",
+          "late_margin_minutes": "Margine di avviso ritardo (minuti)",
+          "pull_margin": "Margine di preavviso (°C)",
+          "lid_drop_degrees": "Calo per coperchio aperto (°C)",
+          "lid_pause_minutes": "Pausa per coperchio aperto (minuti)",
+          "heater_watchdog_minutes": "Sorveglianza del riscaldatore (minuti)",
+          "notify_buttons": "Pulsanti nelle notifiche",
+          "notify_probe": "Avvisi delle sonde",
+          "notify_snooze_minutes": "Durata della pausa (minuti)"
+        }
+      },
+      "cold": {
+        "title": "Impostazioni dell'affumicatore a freddo",
+        "description": "Temperature in °C; durate in minuti.",
+        "data": {
+          "chamber_min": "Temperatura minima della camera",
+          "chamber_max": "Temperatura massima della camera",
+          "smoke_duration": "Durata del fumo (minuti; 0 disattiva)",
+          "stale_minutes": "Timeout sensore bloccato (minuti; 0 disattiva)",
+          "notify_temperature": "Allarmi di temperatura",
+          "notify_stage": "Messaggi di cambio fase",
+          "notify_relay": "Messaggi di cambio interruttore",
+          "notify_sensor": "Allarmi dei sensori",
+          "notify_cook_events": "Messaggi di avvio, arresto, reset e fine",
+          "notify_services": "Servizi di notifica",
+          "smoke_max": "Temperatura massima del fumo",
+          "late_margin_minutes": "Margine di avviso ritardo (minuti)",
+          "notify_buttons": "Pulsanti nelle notifiche",
+          "notify_snooze_minutes": "Durata della pausa (minuti)"
+        }
+      }
+    }
+  }
+}

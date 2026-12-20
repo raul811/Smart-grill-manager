@@ -1,0 +1,307 @@
+{
+  "title": "Smart Grill Manager",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Choose smoker type",
+        "description": "Create one device for each physical smoker. Choose Hot smoker for cooking with heat or Cold smoker for smoke without cooking. If you own both, add them as two separate devices.",
+        "data": {
+          "name": "Grill name",
+          "mode": "Smoking mode"
+        },
+        "data_description": {
+          "name": "A unique friendly name for this physical smoker, for example Hot Smoker or Cold Smoker.",
+          "mode": "Select the operating type for this device. This choice determines which settings and controls are shown later."
+        }
+      },
+      "entities": {
+        "title": "Hot smoker sensors",
+        "description": "Only the chamber sensor is required. Add meat probes if you have them.",
+        "data": {
+          "chamber_sensor": "Chamber temperature sensor",
+          "meat_sensors": "Meat probes (optional)"
+        },
+        "data_description": {
+          "chamber_sensor": "Air temperature inside the smoker. Used for alerts and safety limits.",
+          "meat_sensors": "One or more probes for the internal temperature of the food."
+        }
+      },
+      "outputs": {
+        "title": "Switches (optional)",
+        "description": "Leave empty to use monitoring only. You can still enable Automatic control later, but it needs these switches.",
+        "data": {
+          "heater": "Heater switch",
+          "smoke_relay": "Smoke generator switch",
+          "fan": "Fan switch"
+        },
+        "data_description": {
+          "heater": "Hot smoker only. Held at the chamber target while Automatic control is on.",
+          "smoke_relay": "Runs during smoking and switches off at the smoke time or a temperature limit.",
+          "fan": "Runs while the cook is preheating or smoking."
+        }
+      },
+      "entities_cold": {
+        "title": "Cold smoker sensors",
+        "description": "Only the chamber sensor is required. Add a smoke sensor if you have one.",
+        "data": {
+          "chamber_sensor": "Chamber temperature sensor",
+          "smoke_sensor": "Smoke temperature sensor (optional)"
+        },
+        "data_description": {
+          "chamber_sensor": "Air temperature inside the smoking chamber. Used for alerts and its maximum limit.",
+          "smoke_sensor": "Temperature of the smoke, ideally where it enters the chamber. The smoke generator is switched off above its maximum."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "A grill with this name is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Smoker operating settings",
+        "description": "Settings for this hot smoker. Temperatures are °C; durations are minutes.",
+        "data": {
+          "chamber_target": "Chamber target",
+          "meat_target": "Meat core target (°C)",
+          "chamber_min": "Minimum chamber temperature (°C)",
+          "chamber_max": "Maximum chamber temperature (°C)",
+          "cook_duration": "Cooking duration (minutes; 0 disables)",
+          "smoke_duration": "Smoke duration (minutes; 0 disables)",
+          "rest_duration": "Rest duration (minutes; 0 disables)",
+          "notify_temperature": "Temperature alarms",
+          "notify_stage": "Stage change messages",
+          "notify_relay": "Switch change messages",
+          "notify_sensor": "Sensor alarms",
+          "heater_hysteresis": "Heater hysteresis (°C)",
+          "charcoal_reminder_enabled": "Enable charcoal refill reminder",
+          "charcoal_burn_minutes": "Expected burn time per charcoal load (minutes)",
+          "charcoal_warning_minutes": "Notify this many minutes before refill",
+          "stale_minutes": "Frozen sensor timeout (minutes; 0 disables)",
+          "stall_alert": "Meat stall alert",
+          "stall_minutes": "Stall window (minutes)",
+          "stall_rise": "Stall temperature range (°C)",
+          "notify_cook_events": "Start, stop, reset and finish messages",
+          "notify_services": "Notification services",
+          "planned_cook_minutes": "Planned cook time (minutes)",
+          "preheat_minutes": "Preheat time (minutes)",
+          "late_margin_minutes": "Late warning margin (minutes)",
+          "pull_margin": "Pull-soon margin (°C)",
+          "lid_drop_degrees": "Lid-open drop (°C)",
+          "lid_pause_minutes": "Lid-open pause (minutes)",
+          "heater_watchdog_minutes": "Heater watchdog (minutes)",
+          "notify_buttons": "Buttons on notifications",
+          "notify_probe": "Meat probe alerts",
+          "notify_snooze_minutes": "Snooze length (minutes)"
+        },
+        "data_description": {
+          "chamber_target": "Chamber temperature the heater holds while Automatic control is on.",
+          "meat_target": "Hot smoker only: target internal food-probe temperature. Use a validated food-safety temperature for the specific food.",
+          "chamber_min": "Lower chamber-temperature alarm threshold.",
+          "chamber_max": "Upper chamber limit. The integration can switch off its assigned heater when this is reached while Home Assistant is running.",
+          "cook_duration": "Hot smoker only: planned cooking-stage duration in minutes. Set 0 to disable the timer.",
+          "smoke_duration": "When this time ends the smoke generator switches off. 0 disables.",
+          "rest_duration": "Hot smoker only: resting-stage duration in minutes. Set 0 to disable the timer.",
+          "notify_temperature": "Chamber too hot or too cold, or a frozen chamber sensor.",
+          "notify_stage": "A message when preheating ends or the meat reaches its target and resting begins.",
+          "notify_relay": "The heater, smoke generator or fan changing state.",
+          "notify_sensor": "A sensor becoming unavailable or recovering.",
+          "heater_hysteresis": "Hot smoker only: temperature band used to reduce rapid heater switching.",
+          "charcoal_reminder_enabled": "Optional hot-smoker feature. Enables a countdown based on the configured burn time after you press the Charcoal added button. This is a time estimate, not a measurement of actual fuel remaining.",
+          "charcoal_burn_minutes": "Your estimated burn duration for one typical charcoal load, in minutes. Calibrate this from your own smoker, charcoal type, airflow and weather. Allowed: 15–1440 minutes.",
+          "charcoal_warning_minutes": "Send one notification when the countdown reaches this many minutes. Set 0 to notify when the configured burn time expires.",
+          "stale_minutes": "Turn the heater off and alert if the chamber sensor has not reported for this long. Increase it if your sensor only reports when the value changes.",
+          "stall_alert": "Notify when a meat probe plateaus during smoking.",
+          "stall_minutes": "How long the meat temperature must stay flat.",
+          "stall_rise": "Readings varying by no more than this count as flat.",
+          "notify_cook_events": "A message when you press Start, Stop or Reset, and when the cook finishes.",
+          "notify_services": "Choose where alerts go: phones (Companion app), Telegram, e-mail, speakers and more. Pick the notify service or notify entity of each one. Only Companion phones get tags, grouping and buttons.",
+          "planned_cook_minutes": "Typical cook time, used only to plan when to start. Profiles fill it in. 0 uses your past cooks of the same profile.",
+          "preheat_minutes": "How long the smoker usually takes to warm up. Added when planning the start time.",
+          "late_margin_minutes": "Warn when the food is expected to be ready this many minutes after the Serve at time.",
+          "pull_margin": "Alert when a meat probe is within this many degrees of its target. 0 disables.",
+          "lid_drop_degrees": "A chamber drop of at least this much within 2 minutes counts as the lid being opened. 0 disables.",
+          "lid_pause_minutes": "How long low-temperature alarms, stall alerts and time estimates pause after the lid is opened.",
+          "heater_watchdog_minutes": "Switch the heater off and raise an alarm if it runs this long without warming the chamber by 2°C. Also catches heat rising with the heater off. 0 disables.",
+          "notify_buttons": "Add Stop, Reset and Snooze buttons to phone alerts while a cook is running (Charcoal added on charcoal reminders).",
+          "notify_probe": "A message when a probe is close to its target and when it reaches it.",
+          "notify_snooze_minutes": "How long the Snooze button holds notifications. Over-temperature, frozen-sensor and heater alerts still come through."
+        }
+      },
+      "cold": {
+        "title": "Cold smoker settings",
+        "description": "Temperatures are °C; durations are minutes.",
+        "data": {
+          "chamber_min": "Minimum chamber temperature",
+          "chamber_max": "Maximum chamber temperature",
+          "smoke_duration": "Smoke duration (minutes; 0 disables)",
+          "stale_minutes": "Frozen sensor timeout (minutes; 0 disables)",
+          "notify_temperature": "Temperature alarms",
+          "notify_stage": "Stage change messages",
+          "notify_relay": "Switch change messages",
+          "notify_sensor": "Sensor alarms",
+          "notify_cook_events": "Start, stop, reset and finish messages",
+          "notify_services": "Notification services",
+          "smoke_max": "Maximum smoke temperature",
+          "late_margin_minutes": "Late warning margin (minutes)",
+          "notify_buttons": "Buttons on notifications",
+          "notify_snooze_minutes": "Snooze length (minutes)"
+        },
+        "data_description": {
+          "chamber_min": "Alarm if the chamber falls below this temperature.",
+          "chamber_max": "Alarm and safety limit for the chamber. Recommended no higher than 40°C.",
+          "smoke_duration": "Counted from Start. The smoke generator is then switched off and the cook ends. 0 disables.",
+          "stale_minutes": "Turn the heater off and alert if the chamber sensor has not reported for this long. Increase it if your sensor only reports when the value changes.",
+          "notify_temperature": "Chamber too hot or too cold, or a frozen chamber sensor.",
+          "notify_stage": "A message when preheating ends or the meat reaches its target and resting begins.",
+          "notify_relay": "The heater, smoke generator or fan changing state.",
+          "notify_sensor": "A sensor becoming unavailable or recovering.",
+          "notify_cook_events": "A message when you press Start, Stop or Reset, and when the cook finishes.",
+          "notify_services": "Choose where alerts go: phones (Companion app), Telegram, e-mail, speakers and more. Pick the notify service or notify entity of each one. Only Companion phones get tags, grouping and buttons.",
+          "smoke_max": "The smoke generator switches off above this. Needs a smoke sensor.",
+          "late_margin_minutes": "Warn when the food is expected to be ready this many minutes after the Serve at time.",
+          "notify_buttons": "Add Stop, Reset and Snooze buttons to phone alerts while a cook is running (Charcoal added on charcoal reminders).",
+          "notify_snooze_minutes": "How long the Snooze button holds notifications. Over-temperature, frozen-sensor and heater alerts still come through."
+        }
+      }
+    }
+  },
+  "services": {
+    "start_cooking": {
+      "name": "Start cooking",
+      "description": "Start a cook on a smoker, optionally choosing its profile first.",
+      "fields": {
+        "profile": {
+          "name": "Profile",
+          "description": "Name of a built-in or saved profile. Leave empty to keep the current one."
+        }
+      }
+    },
+    "stop_cooking": {
+      "name": "Stop cooking",
+      "description": "Stop the current cook and switch off the heater, smoke generator and fan when Automatic control is on.",
+      "fields": {}
+    },
+    "reset_cooking": {
+      "name": "Reset cooking",
+      "description": "End the current cook, save it as reset in the history and switch outputs off.",
+      "fields": {}
+    },
+    "set_control": {
+      "name": "Set automatic control",
+      "description": "Switch a smoker between monitoring only (off) and automatic control (on).",
+      "fields": {
+        "enabled": {
+          "name": "Automatic control",
+          "description": "On lets the integration switch the heater, smoke generator and fan."
+        }
+      }
+    },
+    "set_profile": {
+      "name": "Set profile",
+      "description": "Apply a built-in or saved profile to a smoker.",
+      "fields": {
+        "profile": {
+          "name": "Profile",
+          "description": "Name of the profile to apply."
+        }
+      }
+    },
+    "save_profile": {
+      "name": "Save profile",
+      "description": "Save the smoker's current settings as a named profile.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Name for the new profile."
+        }
+      }
+    },
+    "delete_profile": {
+      "name": "Delete profile",
+      "description": "Delete one of your saved profiles.",
+      "fields": {
+        "profile": {
+          "name": "Profile",
+          "description": "Profile to delete. Leave empty to delete the selected one."
+        }
+      }
+    },
+    "set_target": {
+      "name": "Set targets",
+      "description": "Change targets and times. Temperatures are in Celsius.",
+      "fields": {
+        "chamber_target": {
+          "name": "Chamber target",
+          "description": "Hot smoker chamber temperature in °C."
+        },
+        "meat_target": {
+          "name": "Meat target",
+          "description": "Target for every meat probe without its own target, in °C."
+        },
+        "probe": {
+          "name": "Probe number",
+          "description": "Meat probe to give its own target (1, 2, ...)."
+        },
+        "probe_target": {
+          "name": "Probe target",
+          "description": "Target for the chosen probe in °C."
+        },
+        "smoke_duration": {
+          "name": "Smoke duration",
+          "description": "Minutes of smoke before the smoke generator switches off. 0 disables."
+        },
+        "planned_cook_minutes": {
+          "name": "Planned cook time",
+          "description": "Typical cook time in minutes, used to plan the start time."
+        }
+      }
+    },
+    "add_cook_note": {
+      "name": "Add cook note",
+      "description": "Set the note for the current or most recent cook.",
+      "fields": {
+        "note": {
+          "name": "Note",
+          "description": "Text to save with the cook."
+        }
+      }
+    },
+    "set_serve_time": {
+      "name": "Set serve time",
+      "description": "Choose when the food should be ready. Leave empty to clear it.",
+      "fields": {
+        "serve_at": {
+          "name": "Serve at",
+          "description": "Date and time the food should be ready."
+        }
+      }
+    },
+    "set_notifications": {
+      "name": "Set notifications",
+      "description": "Turn every notification from a smoker on or off.",
+      "fields": {
+        "enabled": {
+          "name": "Notifications",
+          "description": "On sends alerts. Off silences them all."
+        }
+      }
+    },
+    "snooze_notifications": {
+      "name": "Snooze notifications",
+      "description": "Hold notifications for a while. Over-temperature, frozen-sensor and heater alerts still come through. 0 ends a snooze.",
+      "fields": {
+        "minutes": {
+          "name": "Minutes",
+          "description": "How long to snooze. Leave empty for the length set in Configure."
+        }
+      }
+    },
+    "send_test_notification": {
+      "name": "Send test notification",
+      "description": "Send a test message to every selected destination, ignoring Snooze and the on/off switch.",
+      "fields": {}
+    }
+  }
+}

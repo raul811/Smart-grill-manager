@@ -1,0 +1,100 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Elige el tipo de ahumador",
+        "description": "Crea un dispositivo por cada ahumador físico. Elige ahumador en caliente para cocinar con calor o en frío para ahumar sin cocinar. Si tienes ambos, añádelos como dos dispositivos.",
+        "data": {
+          "name": "Nombre del ahumador",
+          "mode": "Modo de ahumado"
+        }
+      },
+      "entities": {
+        "title": "Sensores del ahumador en caliente",
+        "description": "Solo el sensor de la cámara es obligatorio. Añade sondas de carne si las tienes.",
+        "data": {
+          "chamber_sensor": "Sensor de temperatura de la cámara",
+          "meat_sensors": "Sondas de carne (opcional)"
+        }
+      },
+      "outputs": {
+        "title": "Interruptores (opcional)",
+        "description": "Déjalo vacío para solo monitorizar. El control automático necesita estos interruptores.",
+        "data": {
+          "heater": "Interruptor del calentador",
+          "smoke_relay": "Interruptor del generador de humo",
+          "fan": "Interruptor del ventilador"
+        }
+      },
+      "entities_cold": {
+        "title": "Sensores del ahumador en frío",
+        "description": "Solo el sensor de la cámara es obligatorio. Añade un sensor de humo si lo tienes.",
+        "data": {
+          "chamber_sensor": "Sensor de temperatura de la cámara",
+          "smoke_sensor": "Sensor de temperatura del humo (opcional)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ajustes de funcionamiento del ahumador",
+        "description": "Ajustes de este ahumador en caliente. Temperaturas en °C; duraciones en minutos.",
+        "data": {
+          "chamber_target": "Temperatura objetivo de la cámara",
+          "meat_target": "Objetivo del centro de la carne (°C)",
+          "chamber_min": "Temperatura mínima de la cámara (°C)",
+          "chamber_max": "Temperatura máxima de la cámara (°C)",
+          "cook_duration": "Duración de cocción (minutos; 0 desactiva)",
+          "smoke_duration": "Duración del humo (minutos; 0 desactiva)",
+          "rest_duration": "Duración del reposo (minutos; 0 desactiva)",
+          "notify_temperature": "Alarmas de temperatura",
+          "notify_stage": "Mensajes de cambio de etapa",
+          "notify_relay": "Mensajes de cambio de interruptor",
+          "notify_sensor": "Alarmas de sensor",
+          "heater_hysteresis": "Histéresis del calentador (°C)",
+          "charcoal_reminder_enabled": "Activar recordatorio de carbón",
+          "charcoal_burn_minutes": "Duración prevista por carga de carbón (minutos)",
+          "charcoal_warning_minutes": "Avisar estos minutos antes de recargar",
+          "stale_minutes": "Tiempo límite de sensor congelado (minutos; 0 desactiva)",
+          "stall_alert": "Alerta de estancamiento de la carne",
+          "stall_minutes": "Ventana de estancamiento (minutos)",
+          "stall_rise": "Rango de temperatura de estancamiento (°C)",
+          "notify_cook_events": "Mensajes de inicio, parada, reinicio y fin",
+          "notify_services": "Servicios de notificación",
+          "planned_cook_minutes": "Tiempo de cocción previsto (minutos)",
+          "preheat_minutes": "Tiempo de precalentamiento (minutos)",
+          "late_margin_minutes": "Margen de aviso de retraso (minutos)",
+          "pull_margin": "Margen de aviso previo (°C)",
+          "lid_drop_degrees": "Caída por tapa abierta (°C)",
+          "lid_pause_minutes": "Pausa por tapa abierta (minutos)",
+          "heater_watchdog_minutes": "Vigilancia del calentador (minutos)",
+          "notify_buttons": "Botones en las notificaciones",
+          "notify_probe": "Alertas de sondas de carne",
+          "notify_snooze_minutes": "Duración de la pausa (minutos)"
+        }
+      },
+      "cold": {
+        "title": "Ajustes del ahumador en frío",
+        "description": "Temperaturas en °C; duraciones en minutos.",
+        "data": {
+          "chamber_min": "Temperatura mínima de la cámara",
+          "chamber_max": "Temperatura máxima de la cámara",
+          "smoke_duration": "Duración del humo (minutos; 0 desactiva)",
+          "stale_minutes": "Tiempo límite de sensor congelado (minutos; 0 desactiva)",
+          "notify_temperature": "Alarmas de temperatura",
+          "notify_stage": "Mensajes de cambio de etapa",
+          "notify_relay": "Mensajes de cambio de interruptor",
+          "notify_sensor": "Alarmas de sensor",
+          "notify_cook_events": "Mensajes de inicio, parada, reinicio y fin",
+          "notify_services": "Servicios de notificación",
+          "smoke_max": "Temperatura máxima del humo",
+          "late_margin_minutes": "Margen de aviso de retraso (minutos)",
+          "notify_buttons": "Botones en las notificaciones",
+          "notify_snooze_minutes": "Duración de la pausa (minutos)"
+        }
+      }
+    }
+  }
+}

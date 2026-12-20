@@ -1,0 +1,100 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Escolha o tipo de fumeiro",
+        "description": "Crie um dispositivo para cada fumeiro. Escolha a quente para cozinhar ou a frio para defumar sem cozinhar. Se tiver os dois, adicione dois dispositivos.",
+        "data": {
+          "name": "Nome do fumeiro",
+          "mode": "Modo de defumação"
+        }
+      },
+      "entities": {
+        "title": "Sensores do fumeiro a quente",
+        "description": "Só o sensor da câmara é obrigatório. Adicione sondas de carne se as tiver.",
+        "data": {
+          "chamber_sensor": "Sensor de temperatura da câmara",
+          "meat_sensors": "Sondas de carne (opcional)"
+        }
+      },
+      "outputs": {
+        "title": "Interruptores (opcional)",
+        "description": "Deixe vazio para só monitorizar. O controlo automático precisa destes interruptores.",
+        "data": {
+          "heater": "Interruptor do aquecedor",
+          "smoke_relay": "Interruptor do gerador de fumo",
+          "fan": "Interruptor da ventoinha"
+        }
+      },
+      "entities_cold": {
+        "title": "Sensores do fumeiro a frio",
+        "description": "Só o sensor da câmara é obrigatório. Adicione um sensor de fumo se o tiver.",
+        "data": {
+          "chamber_sensor": "Sensor de temperatura da câmara",
+          "smoke_sensor": "Sensor de temperatura do fumo (opcional)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Definições de funcionamento do fumeiro",
+        "description": "Definições deste fumeiro a quente. Temperaturas em °C; durações em minutos.",
+        "data": {
+          "chamber_target": "Temperatura alvo da câmara",
+          "meat_target": "Alvo do centro da carne (°C)",
+          "chamber_min": "Temperatura mínima da câmara (°C)",
+          "chamber_max": "Temperatura máxima da câmara (°C)",
+          "cook_duration": "Duração da cozedura (minutos; 0 desativa)",
+          "smoke_duration": "Duração do fumo (minutos; 0 desativa)",
+          "rest_duration": "Duração do repouso (minutos; 0 desativa)",
+          "notify_temperature": "Alarmes de temperatura",
+          "notify_stage": "Mensagens de mudança de fase",
+          "notify_relay": "Mensagens de mudança de interruptor",
+          "notify_sensor": "Alarmes de sensor",
+          "heater_hysteresis": "Histerese do aquecedor (°C)",
+          "charcoal_reminder_enabled": "Ativar lembrete de carvão",
+          "charcoal_burn_minutes": "Duração prevista por carga de carvão (minutos)",
+          "charcoal_warning_minutes": "Avisar estes minutos antes de recarregar",
+          "stale_minutes": "Tempo limite de sensor parado (minutos; 0 desativa)",
+          "stall_alert": "Alerta de estagnação da carne",
+          "stall_minutes": "Janela de estagnação (minutos)",
+          "stall_rise": "Intervalo de temperatura da estagnação (°C)",
+          "notify_cook_events": "Mensagens de início, paragem, reinício e fim",
+          "notify_services": "Serviços de notificação",
+          "planned_cook_minutes": "Tempo de cozedura previsto (minutos)",
+          "preheat_minutes": "Tempo de pré-aquecimento (minutos)",
+          "late_margin_minutes": "Margem de aviso de atraso (minutos)",
+          "pull_margin": "Margem de aviso prévio (°C)",
+          "lid_drop_degrees": "Queda por tampa aberta (°C)",
+          "lid_pause_minutes": "Pausa por tampa aberta (minutos)",
+          "heater_watchdog_minutes": "Vigilância do aquecedor (minutos)",
+          "notify_buttons": "Botões nas notificações",
+          "notify_probe": "Alertas das sondas de carne",
+          "notify_snooze_minutes": "Duração do adiamento (minutos)"
+        }
+      },
+      "cold": {
+        "title": "Definições do fumeiro a frio",
+        "description": "Temperaturas em °C; durações em minutos.",
+        "data": {
+          "chamber_min": "Temperatura mínima da câmara",
+          "chamber_max": "Temperatura máxima da câmara",
+          "smoke_duration": "Duração do fumo (minutos; 0 desativa)",
+          "stale_minutes": "Tempo limite de sensor parado (minutos; 0 desativa)",
+          "notify_temperature": "Alarmes de temperatura",
+          "notify_stage": "Mensagens de mudança de fase",
+          "notify_relay": "Mensagens de mudança de interruptor",
+          "notify_sensor": "Alarmes de sensor",
+          "notify_cook_events": "Mensagens de início, paragem, reinício e fim",
+          "notify_services": "Serviços de notificação",
+          "smoke_max": "Temperatura máxima do fumo",
+          "late_margin_minutes": "Margem de aviso de atraso (minutos)",
+          "notify_buttons": "Botões nas notificações",
+          "notify_snooze_minutes": "Duração do adiamento (minutos)"
+        }
+      }
+    }
+  }
+}

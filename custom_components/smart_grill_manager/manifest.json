@@ -1,0 +1,14 @@
+{
+  "domain": "smart_grill_manager",
+  "name": "Smart Grill Manager",
+  "version": "2.2.0",
+  "issue_tracker": "https://github.com/raul811/Smart-grill-manager/issues",
+  "documentation": "https://github.com/raul811/Smart-grill-manager",
+  "requirements": [],
+  "dependencies": ["frontend", "http", "websocket_api"],
+  "codeowners": [
+    "@raul811"
+  ],
+  "config_flow": true,
+  "iot_class": "local_push"
+}

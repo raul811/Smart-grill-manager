@@ -1,0 +1,100 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Choisissez le type de fumoir",
+        "description": "Créez un appareil par fumoir physique. Choisissez fumoir à chaud pour cuire ou à froid pour fumer sans cuire. Si vous avez les deux, ajoutez-les comme deux appareils.",
+        "data": {
+          "name": "Nom du fumoir",
+          "mode": "Mode de fumage"
+        }
+      },
+      "entities": {
+        "title": "Capteurs du fumoir à chaud",
+        "description": "Seul le capteur de l'enceinte est obligatoire. Ajoutez des sondes de viande si vous en avez.",
+        "data": {
+          "chamber_sensor": "Capteur de température de l'enceinte",
+          "meat_sensors": "Sondes de viande (facultatif)"
+        }
+      },
+      "outputs": {
+        "title": "Interrupteurs (facultatif)",
+        "description": "Laissez vide pour la surveillance seule. Le contrôle automatique a besoin de ces interrupteurs.",
+        "data": {
+          "heater": "Interrupteur du chauffage",
+          "smoke_relay": "Interrupteur du générateur de fumée",
+          "fan": "Interrupteur du ventilateur"
+        }
+      },
+      "entities_cold": {
+        "title": "Capteurs du fumoir à froid",
+        "description": "Seul le capteur de l'enceinte est obligatoire. Ajoutez un capteur de fumée si vous en avez un.",
+        "data": {
+          "chamber_sensor": "Capteur de température de l'enceinte",
+          "smoke_sensor": "Capteur de température de la fumée (facultatif)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Réglages de fonctionnement du fumoir",
+        "description": "Réglages de ce fumoir à chaud. Températures en °C ; durées en minutes.",
+        "data": {
+          "chamber_target": "Température cible de l'enceinte",
+          "meat_target": "Cible à cœur de la viande (°C)",
+          "chamber_min": "Température minimale de l'enceinte (°C)",
+          "chamber_max": "Température maximale de l'enceinte (°C)",
+          "cook_duration": "Durée de cuisson (minutes ; 0 désactive)",
+          "smoke_duration": "Durée de fumée (minutes ; 0 désactive)",
+          "rest_duration": "Durée de repos (minutes ; 0 désactive)",
+          "notify_temperature": "Alarmes de température",
+          "notify_stage": "Messages de changement d'étape",
+          "notify_relay": "Messages de changement d'interrupteur",
+          "notify_sensor": "Alarmes de capteur",
+          "heater_hysteresis": "Hystérésis du chauffage (°C)",
+          "charcoal_reminder_enabled": "Activer le rappel de charbon",
+          "charcoal_burn_minutes": "Durée de combustion prévue par charge de charbon (minutes)",
+          "charcoal_warning_minutes": "Prévenir ce nombre de minutes avant le rechargement",
+          "stale_minutes": "Délai de capteur figé (minutes ; 0 désactive)",
+          "stall_alert": "Alerte de plateau de la viande",
+          "stall_minutes": "Fenêtre de plateau (minutes)",
+          "stall_rise": "Plage de température du plateau (°C)",
+          "notify_cook_events": "Messages de démarrage, arrêt, réinitialisation et fin",
+          "notify_services": "Services de notification",
+          "planned_cook_minutes": "Durée de cuisson prévue (minutes)",
+          "preheat_minutes": "Durée de préchauffage (minutes)",
+          "late_margin_minutes": "Marge d'alerte de retard (minutes)",
+          "pull_margin": "Marge d'alerte avant retrait (°C)",
+          "lid_drop_degrees": "Chute par couvercle ouvert (°C)",
+          "lid_pause_minutes": "Pause couvercle ouvert (minutes)",
+          "heater_watchdog_minutes": "Surveillance du chauffage (minutes)",
+          "notify_buttons": "Boutons dans les notifications",
+          "notify_probe": "Alertes des sondes de viande",
+          "notify_snooze_minutes": "Durée de la mise en veille (minutes)"
+        }
+      },
+      "cold": {
+        "title": "Réglages du fumoir à froid",
+        "description": "Températures en °C ; durées en minutes.",
+        "data": {
+          "chamber_min": "Température minimale de l'enceinte",
+          "chamber_max": "Température maximale de l'enceinte",
+          "smoke_duration": "Durée de fumée (minutes ; 0 désactive)",
+          "stale_minutes": "Délai de capteur figé (minutes ; 0 désactive)",
+          "notify_temperature": "Alarmes de température",
+          "notify_stage": "Messages de changement d'étape",
+          "notify_relay": "Messages de changement d'interrupteur",
+          "notify_sensor": "Alarmes de capteur",
+          "notify_cook_events": "Messages de démarrage, arrêt, réinitialisation et fin",
+          "notify_services": "Services de notification",
+          "smoke_max": "Température maximale de la fumée",
+          "late_margin_minutes": "Marge d'alerte de retard (minutes)",
+          "notify_buttons": "Boutons dans les notifications",
+          "notify_snooze_minutes": "Durée de la mise en veille (minutes)"
+        }
+      }
+    }
+  }
+}

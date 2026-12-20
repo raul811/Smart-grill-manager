@@ -1,0 +1,100 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smoker-Typ wählen",
+        "description": "Lege für jeden Smoker ein eigenes Gerät an. Heißräuchern gart mit Hitze, Kalträuchern räuchert ohne Garen. Bei beiden Smokern zwei Geräte hinzufügen.",
+        "data": {
+          "name": "Name des Smokers",
+          "mode": "Räuchermodus"
+        }
+      },
+      "entities": {
+        "title": "Sensoren des Heißräucherers",
+        "description": "Nur der Kammersensor ist erforderlich. Fleischthermometer können ergänzt werden.",
+        "data": {
+          "chamber_sensor": "Temperatursensor der Kammer",
+          "meat_sensors": "Fleischthermometer (optional)"
+        }
+      },
+      "outputs": {
+        "title": "Schalter (optional)",
+        "description": "Leer lassen für reine Überwachung. Die automatische Steuerung benötigt diese Schalter.",
+        "data": {
+          "heater": "Heizungsschalter",
+          "smoke_relay": "Schalter des Rauchgenerators",
+          "fan": "Lüfterschalter"
+        }
+      },
+      "entities_cold": {
+        "title": "Sensoren des Kalträucherers",
+        "description": "Nur der Kammersensor ist erforderlich. Ein Rauchsensor kann ergänzt werden.",
+        "data": {
+          "chamber_sensor": "Temperatursensor der Kammer",
+          "smoke_sensor": "Rauchtemperatursensor (optional)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Betriebseinstellungen des Smokers",
+        "description": "Einstellungen für diesen Heißräucherer. Temperaturen in °C; Zeiten in Minuten.",
+        "data": {
+          "chamber_target": "Zieltemperatur der Kammer",
+          "meat_target": "Kerntemperatur-Ziel (°C)",
+          "chamber_min": "Minimale Kammertemperatur (°C)",
+          "chamber_max": "Maximale Kammertemperatur (°C)",
+          "cook_duration": "Garzeit (Minuten; 0 deaktiviert)",
+          "smoke_duration": "Rauchdauer (Minuten; 0 deaktiviert)",
+          "rest_duration": "Ruhezeit (Minuten; 0 deaktiviert)",
+          "notify_temperature": "Temperaturalarme",
+          "notify_stage": "Meldungen bei Phasenwechsel",
+          "notify_relay": "Meldungen bei Schalteränderung",
+          "notify_sensor": "Sensoralarme",
+          "heater_hysteresis": "Heizungs-Hysterese (°C)",
+          "charcoal_reminder_enabled": "Kohle-Erinnerung aktivieren",
+          "charcoal_burn_minutes": "Erwartete Brenndauer je Kohlefüllung (Minuten)",
+          "charcoal_warning_minutes": "So viele Minuten vor dem Nachlegen warnen",
+          "stale_minutes": "Zeitlimit für eingefrorenen Sensor (Minuten; 0 deaktiviert)",
+          "stall_alert": "Warnung bei Garstillstand",
+          "stall_minutes": "Stillstandsfenster (Minuten)",
+          "stall_rise": "Temperaturbereich des Stillstands (°C)",
+          "notify_cook_events": "Meldungen bei Start, Stopp, Reset und Ende",
+          "notify_services": "Benachrichtigungsdienste",
+          "planned_cook_minutes": "Geplante Garzeit (Minuten)",
+          "preheat_minutes": "Vorheizzeit (Minuten)",
+          "late_margin_minutes": "Spielraum für Verspätungswarnung (Minuten)",
+          "pull_margin": "Vorwarnung vor dem Ziel (°C)",
+          "lid_drop_degrees": "Abfall bei geöffnetem Deckel (°C)",
+          "lid_pause_minutes": "Pause bei geöffnetem Deckel (Minuten)",
+          "heater_watchdog_minutes": "Heizungsüberwachung (Minuten)",
+          "notify_buttons": "Schaltflächen in Benachrichtigungen",
+          "notify_probe": "Meldungen der Fleischthermometer",
+          "notify_snooze_minutes": "Dauer der Stummschaltung (Minuten)"
+        }
+      },
+      "cold": {
+        "title": "Einstellungen des Kalträucherers",
+        "description": "Temperaturen in °C; Zeiten in Minuten.",
+        "data": {
+          "chamber_min": "Minimale Kammertemperatur",
+          "chamber_max": "Maximale Kammertemperatur",
+          "smoke_duration": "Rauchdauer (Minuten; 0 deaktiviert)",
+          "stale_minutes": "Zeitlimit für eingefrorenen Sensor (Minuten; 0 deaktiviert)",
+          "notify_temperature": "Temperaturalarme",
+          "notify_stage": "Meldungen bei Phasenwechsel",
+          "notify_relay": "Meldungen bei Schalteränderung",
+          "notify_sensor": "Sensoralarme",
+          "notify_cook_events": "Meldungen bei Start, Stopp, Reset und Ende",
+          "notify_services": "Benachrichtigungsdienste",
+          "smoke_max": "Maximale Rauchtemperatur",
+          "late_margin_minutes": "Spielraum für Verspätungswarnung (Minuten)",
+          "notify_buttons": "Schaltflächen in Benachrichtigungen",
+          "notify_snooze_minutes": "Dauer der Stummschaltung (Minuten)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,143 @@
+start_cooking:
+  target:
+    device:
+      integration: smart_grill_manager
+  fields:
+    profile:
+      selector:
+        text: {}
+stop_cooking:
+  target:
+    device:
+      integration: smart_grill_manager
+reset_cooking:
+  target:
+    device:
+      integration: smart_grill_manager
+set_control:
+  target:
+    device:
+      integration: smart_grill_manager
+  fields:
+    enabled:
+      required: true
+      selector:
+        boolean: {}
+set_profile:
+  target:
+    device:
+      integration: smart_grill_manager
+  fields:
+    profile:
+      required: true
+      selector:
+        text: {}
+save_profile:
+  target:
+    device:
+      integration: smart_grill_manager
+  fields:
+    name:
+      required: true
+      selector:
+        text: {}
+delete_profile:
+  target:
+    device:
+      integration: smart_grill_manager
+  fields:
+    profile:
+      selector:
+        text: {}
+set_target:
+  target:
+    device:
+      integration: smart_grill_manager
+  fields:
+    chamber_target:
+      selector:
+        number:
+          min: 0
+          max: 250
+          step: 1
+          unit_of_measurement: "\u00b0C"
+    meat_target:
+      selector:
+        number:
+          min: 0
+          max: 110
+          step: 0.5
+          unit_of_measurement: "\u00b0C"
+    probe:
+      selector:
+        number:
+          min: 1
+          max: 8
+          step: 1
+          mode: "box"
+    probe_target:
+      selector:
+        number:
+          min: 0
+          max: 110
+          step: 0.5
+          unit_of_measurement: "\u00b0C"
+    smoke_duration:
+      selector:
+        number:
+          min: 0
+          max: 10080
+          step: 5
+          unit_of_measurement: "min"
+          mode: "box"
+    planned_cook_minutes:
+      selector:
+        number:
+          min: 0
+          max: 2880
+          step: 5
+          unit_of_measurement: "min"
+          mode: "box"
+add_cook_note:
+  target:
+    device:
+      integration: smart_grill_manager
+  fields:
+    note:
+      required: true
+      selector:
+        text: {}
+set_serve_time:
+  target:
+    device:
+      integration: smart_grill_manager
+  fields:
+    serve_at:
+      selector:
+        datetime: {}
+set_notifications:
+  target:
+    device:
+      integration: smart_grill_manager
+  fields:
+    enabled:
+      required: true
+      selector:
+        boolean: {}
+snooze_notifications:
+  target:
+    device:
+      integration: smart_grill_manager
+  fields:
+    minutes:
+      selector:
+        number:
+          min: 0
+          max: 1440
+          step: 1
+          unit_of_measurement: "min"
+          mode: box
+send_test_notification:
+  target:
+    device:
+      integration: smart_grill_manager
