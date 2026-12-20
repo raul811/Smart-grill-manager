@@ -10,7 +10,9 @@
 
 <p align="center"><sub>Install directly in Home Assistant: the first badge opens this repository in your Marketplace (Home Assistant 2026.11 or newer); the second works on older versions through HACS.</sub></p>
 
-![Smart Grill Manager](docs/images/smart-grill-manager.png)
+<p align="center">
+  <img src="custom_components/smart_grill_manager/brand/icon@2x.png" alt="Smart Grill Manager icon" width="160">
+</p>
 
 Smart Grill Manager monitors and, if you want, controls a **hot smoker** or a **cold smoker** using sensors and switches you already have in Home Assistant (ESPHome, MQTT, Zigbee, Z-Wave or anything else). It tracks the cook, warns you about problems, estimates when the food will be ready, plans when to start, keeps a history with temperature graphs, and comes with its own dashboard card.
 
