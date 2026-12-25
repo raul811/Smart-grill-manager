@@ -28,12 +28,15 @@
       },
       "entities_cold": {
         "title": "Sensoren des Kalträucherers",
-        "description": "Nur der Kammersensor ist erforderlich. Ein Rauchsensor kann ergänzt werden.",
+        "description": "Wähle mindestens einen Sensor: Kammer oder Rauch. Mit beiden steuert standardmäßig der Rauchsensor den Rauchgenerator.",
         "data": {
-          "chamber_sensor": "Temperatursensor der Kammer",
+          "chamber_sensor": "Temperatursensor der Kammer (optional)",
           "smoke_sensor": "Rauchtemperatursensor (optional)"
         }
       }
+    },
+    "error": {
+      "sensor_required": "Wähle mindestens einen Kammer- oder Rauchsensor."
     }
   },
   "options": {
@@ -92,7 +95,10 @@
           "smoke_max": "Maximale Rauchtemperatur",
           "late_margin_minutes": "Spielraum für Verspätungswarnung (Minuten)",
           "notify_buttons": "Schaltflächen in Benachrichtigungen",
-          "notify_snooze_minutes": "Dauer der Stummschaltung (Minuten)"
+          "notify_snooze_minutes": "Dauer der Stummschaltung (Minuten)",
+          "smoke_control_sensor": "Sensor zur Rauchsteuerung",
+          "smoke_setpoint": "Zieltemperatur des Rauchs (°C; 0 deaktiviert)",
+          "smoke_hysteresis": "Spielraum des Rauchthermostats (°C)"
         }
       }
     }

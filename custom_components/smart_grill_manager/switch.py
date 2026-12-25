@@ -66,6 +66,12 @@ class GrillControl(GrillEntity, SwitchEntity):
     def is_on(self):
         return self.engine.control
 
+    @property
+    def extra_state_attributes(self):
+        if self.entry.data.get("mode") != "cold_smoke":
+            return {}
+        return {"smoke_control_sensor": self.engine.smoke_control_source(), "smoke_setpoint": float(self.engine.data.get("smoke_setpoint", 0))}
+
     async def async_turn_on(self, **kwargs):
         await self.engine.async_set_control(True)
 

@@ -28,12 +28,15 @@
       },
       "entities_cold": {
         "title": "Sensores do fumeiro a frio",
-        "description": "Só o sensor da câmara é obrigatório. Adicione um sensor de fumo se o tiver.",
+        "description": "Escolha pelo menos um sensor: câmara ou fumo. Com ambos, o sensor de fumo controla o gerador por defeito.",
         "data": {
-          "chamber_sensor": "Sensor de temperatura da câmara",
+          "chamber_sensor": "Sensor de temperatura da câmara (opcional)",
           "smoke_sensor": "Sensor de temperatura do fumo (opcional)"
         }
       }
+    },
+    "error": {
+      "sensor_required": "Escolha pelo menos um sensor da câmara ou de fumo."
     }
   },
   "options": {
@@ -92,7 +95,10 @@
           "smoke_max": "Temperatura máxima do fumo",
           "late_margin_minutes": "Margem de aviso de atraso (minutos)",
           "notify_buttons": "Botões nas notificações",
-          "notify_snooze_minutes": "Duração do adiamento (minutos)"
+          "notify_snooze_minutes": "Duração do adiamento (minutos)",
+          "smoke_control_sensor": "Sensor de controlo do fumo",
+          "smoke_setpoint": "Temperatura alvo do fumo (°C; 0 desativa)",
+          "smoke_hysteresis": "Margem do termóstato do fumo (°C)"
         }
       }
     }

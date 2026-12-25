@@ -32,17 +32,22 @@ class SmartGrillConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return await self.async_step_entities(user_input)
 
     async def async_step_entities(self, user_input=None):
-        """Minimum setup. Hot: chamber and meat probes. Cold: chamber and smoke sensor."""
+        """Minimum setup. Hot: chamber and meat probes. Cold: a chamber sensor, a smoke sensor, or both."""
         cold = self._setup_mode == MODE_COLD
+        errors = {}
         if user_input is not None:
-            self._sensors = user_input
-            return await self.async_step_outputs()
-        fields = {vol.Required(CONF_CHAMBER_SENSOR): _entity("sensor")}
+            if cold and not (user_input.get(CONF_CHAMBER_SENSOR) or user_input.get(CONF_SMOKE_SENSOR)):
+                errors["base"] = "sensor_required"
+            else:
+                self._sensors = user_input
+                return await self.async_step_outputs()
+        chamber = vol.Optional(CONF_CHAMBER_SENSOR) if cold else vol.Required(CONF_CHAMBER_SENSOR)
+        fields = {chamber: _entity("sensor")}
         if cold:
             fields[vol.Optional(CONF_SMOKE_SENSOR)] = _entity("sensor")
         else:
             fields[vol.Optional(CONF_MEAT_SENSORS, default=[])] = _entity("sensor", multiple=True)
-        return self.async_show_form(step_id="entities_cold" if cold else "entities", data_schema=vol.Schema(fields))
+        return self.async_show_form(step_id="entities_cold" if cold else "entities", data_schema=vol.Schema(fields), errors=errors)
 
     async def async_step_outputs(self, user_input=None):
         """Optional switches. Leave empty for monitoring only."""
@@ -79,13 +84,26 @@ class SmartGrillOptionsFlow(config_entries.OptionsFlow):
         mode = self._entry.data.get(CONF_MODE, MODE_HOT)
         fields = {}
         if mode == MODE_COLD:
-            fields.update({
-                vol.Optional("chamber_min", default=current["chamber_min"]): vol.Coerce(float),
-                vol.Optional("chamber_max", default=min(current["chamber_max"], 40.0)): vol.Coerce(float),
-                vol.Optional("smoke_max", default=min(current["smoke_max"], 60.0)): vol.Coerce(float),
-                vol.Optional("smoke_duration", default=current["smoke_duration"]): vol.All(vol.Coerce(int), vol.Range(min=0, max=10080)),
-                vol.Optional("late_margin_minutes", default=current["late_margin_minutes"]): vol.All(vol.Coerce(int), vol.Range(min=0, max=240)),
-            })
+            has_chamber = bool(self._entry.data.get(CONF_CHAMBER_SENSOR))
+            has_smoke = bool(self._entry.data.get(CONF_SMOKE_SENSOR))
+            has_relay = bool(self._entry.data.get(CONF_SMOKE_RELAY))
+            if has_chamber:
+                fields[vol.Optional("chamber_min", default=current["chamber_min"])] = vol.Coerce(float)
+                fields[vol.Optional("chamber_max", default=min(current["chamber_max"], 40.0))] = vol.Coerce(float)
+            if has_smoke:
+                fields[vol.Optional("smoke_max", default=min(current["smoke_max"], 60.0))] = vol.Coerce(float)
+            if has_chamber and has_smoke:
+                fields[vol.Optional("smoke_control_sensor", default=current["smoke_control_sensor"])] = selector.SelectSelector(
+                    selector.SelectSelectorConfig(options=[
+                        {"value": "auto", "label": "Automatic: the smoke sensor if there is one, otherwise the chamber sensor"},
+                        {"value": "smoke", "label": "Smoke sensor"},
+                        {"value": "chamber", "label": "Chamber sensor"},
+                    ], mode=selector.SelectSelectorMode.DROPDOWN))
+            fields[vol.Optional("smoke_duration", default=current["smoke_duration"])] = vol.All(vol.Coerce(int), vol.Range(min=0, max=10080))
+            if has_relay:
+                fields[vol.Optional("smoke_setpoint", default=current["smoke_setpoint"])] = vol.All(vol.Coerce(float), vol.Range(min=0, max=60))
+                fields[vol.Optional("smoke_hysteresis", default=current["smoke_hysteresis"])] = vol.All(vol.Coerce(float), vol.Range(min=0.5, max=20))
+            fields[vol.Optional("late_margin_minutes", default=current["late_margin_minutes"])] = vol.All(vol.Coerce(int), vol.Range(min=0, max=240))
         else:
             fields.update({
                 vol.Optional("chamber_target", default=current["chamber_target"]): vol.Coerce(float),

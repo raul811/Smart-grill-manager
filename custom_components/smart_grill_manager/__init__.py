@@ -42,7 +42,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     hass.data.setdefault(DOMAIN, {})
     path = Path(__file__).parent / "frontend" / "smart-grill-card.js"
     await hass.http.async_register_static_paths([StaticPathConfig(CARD_URL, str(path), False)])
-    add_extra_js_url(hass, f"{CARD_URL}?v=2.2.0")
+    add_extra_js_url(hass, f"{CARD_URL}?v=2.5.0")
     async_register_services(hass)
     websocket_api.async_register_command(hass, ws_cook_samples)
     return True

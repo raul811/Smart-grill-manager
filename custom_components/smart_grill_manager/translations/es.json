@@ -28,12 +28,15 @@
       },
       "entities_cold": {
         "title": "Sensores del ahumador en frío",
-        "description": "Solo el sensor de la cámara es obligatorio. Añade un sensor de humo si lo tienes.",
+        "description": "Elige al menos uno: el sensor de la cámara o el de humo. Con ambos, el sensor de humo controla el generador de humo por defecto.",
         "data": {
-          "chamber_sensor": "Sensor de temperatura de la cámara",
+          "chamber_sensor": "Sensor de temperatura de la cámara (opcional)",
           "smoke_sensor": "Sensor de temperatura del humo (opcional)"
         }
       }
+    },
+    "error": {
+      "sensor_required": "Elige al menos un sensor de cámara o de humo."
     }
   },
   "options": {
@@ -92,7 +95,10 @@
           "smoke_max": "Temperatura máxima del humo",
           "late_margin_minutes": "Margen de aviso de retraso (minutos)",
           "notify_buttons": "Botones en las notificaciones",
-          "notify_snooze_minutes": "Duración de la pausa (minutos)"
+          "notify_snooze_minutes": "Duración de la pausa (minutos)",
+          "smoke_control_sensor": "Sensor que controla el humo",
+          "smoke_setpoint": "Temperatura objetivo del humo (°C; 0 desactiva)",
+          "smoke_hysteresis": "Margen del termostato de humo (°C)"
         }
       }
     }

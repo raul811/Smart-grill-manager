@@ -123,6 +123,61 @@ async def main():
     await g.async_set_control(True); await g.async_start_cook(); await step(g,1,20,20); assert on('switch.s')
     st['sensor.smk']=S('45'); feed(20,20); await g.async_evaluate(); assert not on('switch.s'),'smoke limit'
     st['sensor.smk']=S('20'); await g.async_evaluate(); assert on('switch.s')
+    # --- cold smoker: one sensor decides when the smoke relay runs
+    async def cold_case(chamber,smoke,choice='auto',smoke_sensor=True):
+        DB.clear(); st['switch.s']=S('off'); feed(20,20); st['sensor.smk']=S('20'); H.services.log.clear()
+        g=await new('cold_smoke'); g.entry.data['meat_sensors']=[]
+        if smoke_sensor: g.entry.data['smoke_sensor']='sensor.smk'
+        setopt(g,smoke_control_sensor=choice,notify_temperature=True)
+        await g.async_set_control(True); await g.async_start_cook()
+        st['sensor.c']=S('unavailable' if chamber is None else str(chamber)); st['sensor.smk']=S('unavailable' if smoke is None else str(smoke))
+        await g.async_evaluate(); return g,on('switch.s')
+    g,r=await cold_case(45,20); assert r and g.smoke_control_source()=='smoke','smoke sensor controls: a hot chamber does not stop it'
+    assert any('follows the smoke sensor' in x['message'] for d,a,x in H.services.log if d=='notify'),'the chamber alarm still arrives'
+    assert (await cold_case(None,20))[1],'chamber sensor unavailable does not stop it'
+    assert not (await cold_case(20,35))[1],'smoke over its limit'
+    assert not (await cold_case(20,None))[1],'smoke sensor unavailable'
+    g,r=await cold_case(45,20,'chamber'); assert not r and g.smoke_control_source()=='chamber','chamber chosen: chamber over limit'
+    assert (await cold_case(20,None,'chamber'))[1],'chamber chosen: smoke sensor not needed'
+    assert not (await cold_case(20,35,'chamber'))[1],'a smoke reading over its limit always trips the generator'
+    g,r=await cold_case(20,None,'smoke',smoke_sensor=False); assert r and g.smoke_control_source()=='chamber','no smoke sensor: falls back to the chamber'
+    assert not (await cold_case(45,None,'auto',smoke_sensor=False))[1],'auto without a smoke sensor uses the chamber limit'
+    g,r=await cold_case(20,20); assert r
+    for smoke,expect in ((29,True),(31,False),(28,False),(26,True)):   # 3 degrees of margin before it restarts
+        st['sensor.smk']=S(str(smoke)); await g.async_evaluate(); assert on('switch.s')==expect,(smoke,expect)
+    # --- cold smoker with only a smoke sensor and a smoke relay (no chamber sensor)
+    async def smoke_only(smoke,setpoint=0,**kw):
+        DB.clear(); st['switch.s']=S('off'); st['sensor.smk']=S(str(smoke)); H.services.log.clear()
+        g=await new('cold_smoke'); g.entry.data.pop('chamber_sensor',None); g.entry.data['meat_sensors']=[]; g.entry.data['smoke_sensor']='sensor.smk'
+        setopt(g,smoke_setpoint=setpoint,notify_temperature=True,**kw)
+        await g.async_set_control(True); await g.async_start_cook(); await g.async_evaluate(); return g
+    async def smk(g,v):
+        st['sensor.smk']=S(str(v)); await g.async_evaluate(); return on('switch.s')
+    g=await smoke_only(20); assert on('switch.s') and g.chamber() is None and g.stage=='smoking' and g.smoke_control_source()=='smoke'
+    assert any('Smoke 20' in x['message'] for d,a,x in H.services.log if d=='notify'),'start message shows the smoke reading'
+    assert not await smk(g,35),'over the smoke limit'
+    assert not await smk(g,28),'needs 3 degrees below the limit to restart'
+    assert await smk(g,26)
+    # smoke thermostat: on 2 degrees below the target, off at the target
+    g=await smoke_only(20,setpoint=25.0)
+    assert [await smk(g,v) for v in (24,25,24,22,23,25)]==[True,False,False,True,True,False],'thermostat cycles around 25'
+    g=await smoke_only(20,setpoint=40.0)
+    assert await smk(g,29) and not await smk(g,30),'a target above the limit is held to the limit'
+    # a frozen smoke sensor switches the generator off and raises a critical alarm
+    g=await smoke_only(20); assert on('switch.s')
+    NOW[0]+=D.timedelta(minutes=6); H.services.log.clear(); await g.async_evaluate()
+    assert not on('switch.s') and any(x['title'].endswith('Smoke sensor frozen') for d,a,x in H.services.log if d=='notify')
+    # Start is refused when the controlling sensor is unavailable
+    st['sensor.smk']=S('unavailable'); await g.async_stop_cook()
+    try: await g.async_start_cook(); assert False
+    except HAErr as err: assert 'smoke temperature sensor' in str(err)
+    # only a chamber sensor with a relay: the thermostat works on the chamber reading
+    DB.clear(); st['switch.s']=S('off'); feed(20,20); g=await new('cold_smoke'); g.entry.data['meat_sensors']=[]
+    setopt(g,smoke_setpoint=25.0); await g.async_set_control(True); await g.async_start_cook(); await g.async_evaluate()
+    assert g.smoke_control_source()=='chamber' and on('switch.s')
+    feed(26,20); await g.async_evaluate(); assert not on('switch.s')
+    # a chamber choice without a chamber sensor falls back to the smoke sensor
+    g=await smoke_only(20,smoke_control_sensor='chamber'); assert g.smoke_control_source()=='smoke'
     # notifier choices
     H.services.log.clear(); setopt(g,notify_services=['notify.mobile_app_p','notify.email','entity:notify.pushover'])
     await g.async_notify('hi')

@@ -30,13 +30,13 @@ COOK_STAGES = ("smoking",)
 HISTORY_LIMIT = 50
 STALL_FLOOR = 55.0  # Ignore flat readings below this meat temperature.
 HOT_PROFILE_KEYS = ("chamber_target", "meat_target", "smoke_duration", "cook_duration", "rest_duration", "planned_cook_minutes")
-COLD_PROFILE_KEYS = ("chamber_max", "smoke_max", "smoke_duration")
+COLD_PROFILE_KEYS = ("chamber_max", "smoke_max", "smoke_duration", "smoke_setpoint")
 STAGE_TITLES = {"preheating": "Preheating", "smoking": "Smoking started", "resting": "Resting started", "complete": "Cooking finished"}
 ALARM_TITLES = {
-    "chamber_stale": "Chamber sensor frozen", "smoke_high": "Smoke too hot", "chamber_high": "Chamber too hot",
+    "chamber_stale": "Chamber sensor frozen", "smoke_stale": "Smoke sensor frozen", "smoke_high": "Smoke too hot", "chamber_high": "Chamber too hot",
     "chamber_low": "Chamber too cold", "heater_no_rise": "Heater fault", "heater_stuck": "Heater fault",
 }
-CRITICAL_ALARMS = {"chamber_stale", "chamber_high", "heater_no_rise", "heater_stuck"}  # not held back by Snooze
+CRITICAL_ALARMS = {"smoke_stale", "chamber_stale", "chamber_high", "heater_no_rise", "heater_stuck"}  # not held back by Snooze
 COMPANION_DATA = {"ttl": 0, "priority": "high", "channel": "Smart Grill", "importance": "high",
                   "push": {"interruption-level": "time-sensitive"}}
 
@@ -140,16 +140,21 @@ class GrillEngine:
         """Target for meat probe `number` (1-based); falls back to the common meat target."""
         return float(self.data.get(f"probe_target_{number}", self.data["meat_target"]))
 
-    def chamber_stale(self):
-        """True when the chamber sensor has stopped reporting."""
+    def _stale(self, entity_id):
+        """True when a sensor has stopped reporting."""
         limit = float(self.data.get("stale_minutes", 5))
-        entity_id = self.get_source(CONF_CHAMBER_SENSOR)
         state = self.hass.states.get(entity_id) if entity_id else None
         if limit <= 0 or state is None:
             return False
         # last_reported also advances when the same value is reported again.
         reported = getattr(state, "last_reported", None) or state.last_updated
         return dt_util.utcnow() - reported > timedelta(minutes=limit)
+
+    def chamber_stale(self):
+        return self._stale(self.get_source(CONF_CHAMBER_SENSOR))
+
+    def smoke_stale(self):
+        return self._stale(self.get_source(CONF_SMOKE_SENSOR))
 
     def chamber(self):
         # A frozen reading counts as missing, so every heater interlock applies.
@@ -158,6 +163,9 @@ class GrillEngine:
         return self.state_float(self.get_source(CONF_CHAMBER_SENSOR))
 
     def smoke(self):
+        # A frozen smoke reading counts as missing, so the smoke generator stays off.
+        if self.smoke_stale():
+            return None
         return self.state_float(self.get_source(CONF_SMOKE_SENSOR))
 
     def meat_values(self):
@@ -392,6 +400,10 @@ class GrillEngine:
             await self._alarm_once("chamber_stale", "Chamber sensor has stopped updating. Check the sensor and fire. Any assigned heater is switched off.")
         else:
             self._last_alarm.pop("chamber_stale", None)
+        if self.get_source(CONF_SMOKE_SENSOR) and self.smoke_stale():
+            await self._alarm_once("smoke_stale", "Smoke sensor has stopped updating. Check the sensor. The smoke generator stays off until it reports again.")
+        else:
+            self._last_alarm.pop("smoke_stale", None)
 
         # Fail-safe trip: if the chamber sensor is missing or the chamber exceeds
         # the configured maximum, turn the assigned heater relay off.
@@ -417,7 +429,13 @@ class GrillEngine:
 
         if chamber is not None:
             if chamber >= chamber_max:
-                await self._alarm_once("chamber_high", f"Chamber is at {self._t(chamber)}. Heater switched off.")
+                if mode != MODE_COLD:
+                    effect = " Heater switched off."
+                elif self.smoke_control_source() == "chamber":
+                    effect = " Smoke generator switched off."
+                else:
+                    effect = " The smoke generator follows the smoke sensor."
+                await self._alarm_once("chamber_high", f"Chamber is at {self._t(chamber)}, above its limit.{effect}")
             elif chamber < float(self.data["chamber_min"]) and not self.lid_open():
                 await self._alarm_once("chamber_low", f"Chamber is at {self._t(chamber)}, below the minimum.")
             else:
@@ -820,6 +838,14 @@ class GrillEngine:
                 catalog[key] = {"label": r["label"], "meat_type": None, "custom": True, "values": r["values"]}
         return catalog
 
+    def _reading_text(self):
+        parts = []
+        if self.chamber() is not None:
+            parts.append(f"Chamber {self._t(self.chamber())}.")
+        if self.smoke() is not None:
+            parts.append(f"Smoke {self._t(self.smoke())}.")
+        return " ".join(parts) + " " if parts else ""
+
     def _profile_label(self, key=None):
         key = key or self.entry.data.get("recipe", "custom")
         item = self.profile_catalog().get(key)
@@ -937,6 +963,14 @@ class GrillEngine:
             if entity_id and self._is_on(entity_id):
                 await self._turn_off(entity_id)
 
+    def smoke_control_source(self):
+        """The sensor that decides when a cold smoker's smoke generator runs: "smoke" or "chamber"."""
+        has_chamber = bool(self.get_source(CONF_CHAMBER_SENSOR))
+        has_smoke = bool(self.get_source(CONF_SMOKE_SENSOR))
+        if self.data.get("smoke_control_sensor", "auto") == "chamber" and has_chamber:
+            return "chamber"
+        return "smoke" if has_smoke else "chamber"  # "auto" and "smoke" prefer the smoke sensor
+
     async def _control_outputs(self):
         """Run the fan and smoke generator while automatic control is on."""
         if not self.control or self.stage not in HEATING_STAGES:
@@ -949,11 +983,28 @@ class GrillEngine:
             return
         running = self._is_on(relay)
         margin = 0 if running else 3  # Restart only once safely below the limit.
-        chamber = self.chamber()
-        allowed = chamber is not None and chamber < float(self.data["chamber_max"]) - margin
-        if self.get_source(CONF_SMOKE_SENSOR):
-            smoke = self.smoke()
-            allowed = allowed and smoke is not None and smoke < float(self.data["smoke_max"]) - margin
+        if self.entry.data.get("mode") == MODE_COLD:
+            # One sensor decides. The other still raises alarms but does not switch the generator.
+            if self.smoke_control_source() == "smoke":
+                value, limit = self.smoke(), float(self.data["smoke_max"])
+            else:
+                value, limit = self.chamber(), float(self.data["chamber_max"])
+            setpoint = float(self.data.get("smoke_setpoint", 0))
+            if value is None:
+                allowed = False
+            elif setpoint > 0:
+                # Thermostat: on below the target minus the margin, off once it reaches the target.
+                target = min(setpoint, limit)
+                gap = float(self.data.get("smoke_hysteresis", 2.0))
+                allowed = value < target if running else value < target - gap
+            else:
+                allowed = value < limit - margin
+        else:
+            chamber = self.chamber()
+            allowed = chamber is not None and chamber < float(self.data["chamber_max"]) - margin
+            if self.get_source(CONF_SMOKE_SENSOR):
+                smoke = self.smoke()
+                allowed = allowed and smoke is not None and smoke < float(self.data["smoke_max"]) - margin
         if allowed and not running:
             await self._turn_on(relay)
         elif running and not allowed:
@@ -978,7 +1029,11 @@ class GrillEngine:
 
     async def async_start_cook(self):
         async with self._lock:
-            if self.chamber() is None:
+            if self.entry.data.get("mode") == MODE_COLD:
+                source = self.smoke_control_source()
+                if (self.smoke() if source == "smoke" else self.chamber()) is None:
+                    raise HomeAssistantError(f"Cannot start: the {source} temperature sensor is unavailable or not updating.")
+            elif self.chamber() is None:
                 raise HomeAssistantError("Cannot start: chamber temperature sensor is unavailable or not updating.")
             cold = self.entry.data.get("mode") == MODE_COLD
             if cold and self.data.get("cold_smoke_heater_lockout", True):
@@ -1013,7 +1068,7 @@ class GrillEngine:
             if self.data.get("notify_cook_events", True):
                 await self.async_notify(
                     f"{'Cold' if cold else 'Hot'} smoker, profile: {self._profile_label()}. "
-                    f"Chamber {self._t(self.chamber())}. Automatic control is {'on' if self.control else 'off (monitoring only)'}.",
+                    f"{self._reading_text()}Automatic control is {'on' if self.control else 'off (monitoring only)'}.",
                     title="Cooking started", tag="cook",
                 )
             self._fire("cook_started", profile=self._profile_label())

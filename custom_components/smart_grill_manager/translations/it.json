@@ -28,12 +28,15 @@
       },
       "entities_cold": {
         "title": "Sensori dell'affumicatore a freddo",
-        "description": "Solo il sensore della camera è obbligatorio. Aggiungi un sensore del fumo se lo hai.",
+        "description": "Scegli almeno un sensore: camera o fumo. Con entrambi, per impostazione predefinita il sensore del fumo controlla il generatore.",
         "data": {
-          "chamber_sensor": "Sensore di temperatura della camera",
+          "chamber_sensor": "Sensore di temperatura della camera (facoltativo)",
           "smoke_sensor": "Sensore di temperatura del fumo (facoltativo)"
         }
       }
+    },
+    "error": {
+      "sensor_required": "Scegli almeno un sensore della camera o del fumo."
     }
   },
   "options": {
@@ -92,7 +95,10 @@
           "smoke_max": "Temperatura massima del fumo",
           "late_margin_minutes": "Margine di avviso ritardo (minuti)",
           "notify_buttons": "Pulsanti nelle notifiche",
-          "notify_snooze_minutes": "Durata della pausa (minuti)"
+          "notify_snooze_minutes": "Durata della pausa (minuti)",
+          "smoke_control_sensor": "Sensore di controllo del fumo",
+          "smoke_setpoint": "Temperatura obiettivo del fumo (°C; 0 disattiva)",
+          "smoke_hysteresis": "Margine del termostato del fumo (°C)"
         }
       }
     }

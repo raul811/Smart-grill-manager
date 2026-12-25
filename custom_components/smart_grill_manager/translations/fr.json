@@ -28,12 +28,15 @@
       },
       "entities_cold": {
         "title": "Capteurs du fumoir à froid",
-        "description": "Seul le capteur de l'enceinte est obligatoire. Ajoutez un capteur de fumée si vous en avez un.",
+        "description": "Choisissez au moins un capteur : l'enceinte ou la fumée. Avec les deux, le capteur de fumée commande le générateur par défaut.",
         "data": {
-          "chamber_sensor": "Capteur de température de l'enceinte",
+          "chamber_sensor": "Capteur de température de l'enceinte (facultatif)",
           "smoke_sensor": "Capteur de température de la fumée (facultatif)"
         }
       }
+    },
+    "error": {
+      "sensor_required": "Choisissez au moins un capteur d'enceinte ou de fumée."
     }
   },
   "options": {
@@ -92,7 +95,10 @@
           "smoke_max": "Température maximale de la fumée",
           "late_margin_minutes": "Marge d'alerte de retard (minutes)",
           "notify_buttons": "Boutons dans les notifications",
-          "notify_snooze_minutes": "Durée de la mise en veille (minutes)"
+          "notify_snooze_minutes": "Durée de la mise en veille (minutes)",
+          "smoke_control_sensor": "Capteur de contrôle de la fumée",
+          "smoke_setpoint": "Température cible de la fumée (°C ; 0 désactive)",
+          "smoke_hysteresis": "Marge du thermostat de fumée (°C)"
         }
       }
     }

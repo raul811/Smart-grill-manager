@@ -42,19 +42,22 @@
       },
       "entities_cold": {
         "title": "Cold smoker sensors",
-        "description": "Only the chamber sensor is required. Add a smoke sensor if you have one.",
+        "description": "Choose at least one: the chamber sensor or the smoke sensor. With both, the smoke sensor controls the smoke generator by default.",
         "data": {
-          "chamber_sensor": "Chamber temperature sensor",
+          "chamber_sensor": "Chamber temperature sensor (optional)",
           "smoke_sensor": "Smoke temperature sensor (optional)"
         },
         "data_description": {
-          "chamber_sensor": "Air temperature inside the smoking chamber. Used for alerts and its maximum limit.",
-          "smoke_sensor": "Temperature of the smoke, ideally where it enters the chamber. The smoke generator is switched off above its maximum."
+          "chamber_sensor": "Air temperature inside the smoking chamber. Used for its alarm limit, and to control the smoke generator when there is no smoke sensor.",
+          "smoke_sensor": "Temperature of the smoke, ideally where it enters the chamber. Controls the smoke generator when you have it."
         }
       }
     },
     "abort": {
       "already_configured": "A grill with this name is already configured."
+    },
+    "error": {
+      "sensor_required": "Choose at least a chamber sensor or a smoke sensor."
     }
   },
   "options": {
@@ -146,11 +149,14 @@
           "smoke_max": "Maximum smoke temperature",
           "late_margin_minutes": "Late warning margin (minutes)",
           "notify_buttons": "Buttons on notifications",
-          "notify_snooze_minutes": "Snooze length (minutes)"
+          "notify_snooze_minutes": "Snooze length (minutes)",
+          "smoke_control_sensor": "Smoke control sensor",
+          "smoke_setpoint": "Smoke target temperature (°C; 0 disables)",
+          "smoke_hysteresis": "Smoke thermostat margin (°C)"
         },
         "data_description": {
           "chamber_min": "Alarm if the chamber falls below this temperature.",
-          "chamber_max": "Alarm and safety limit for the chamber. Recommended no higher than 40°C.",
+          "chamber_max": "Alarm limit for the chamber. It also switches the smoke generator when the chamber is the control sensor. Recommended no higher than 40°C.",
           "smoke_duration": "Counted from Start. The smoke generator is then switched off and the cook ends. 0 disables.",
           "stale_minutes": "Turn the heater off and alert if the chamber sensor has not reported for this long. Increase it if your sensor only reports when the value changes.",
           "notify_temperature": "Chamber too hot or too cold, or a frozen chamber sensor.",
@@ -159,10 +165,13 @@
           "notify_sensor": "A sensor becoming unavailable or recovering.",
           "notify_cook_events": "A message when you press Start, Stop or Reset, and when the cook finishes.",
           "notify_services": "Choose where alerts go: phones (Companion app), Telegram, e-mail, speakers and more. Pick the notify service or notify entity of each one. Only Companion phones get tags, grouping and buttons.",
-          "smoke_max": "The smoke generator switches off above this. Needs a smoke sensor.",
+          "smoke_max": "The smoke generator switches off above this, whichever sensor controls it. Needs a smoke sensor.",
           "late_margin_minutes": "Warn when the food is expected to be ready this many minutes after the Serve at time.",
           "notify_buttons": "Add Stop, Reset and Snooze buttons to phone alerts while a cook is running (Charcoal added on charcoal reminders).",
-          "notify_snooze_minutes": "How long the Snooze button holds notifications. Over-temperature, frozen-sensor and heater alerts still come through."
+          "notify_snooze_minutes": "How long the Snooze button holds notifications. Over-temperature, frozen-sensor and heater alerts still come through.",
+          "smoke_control_sensor": "Which sensor decides when the smoke generator runs. Automatic uses the smoke sensor when you have one, otherwise the chamber sensor. The sensor you do not choose still raises alarms but does not switch the generator.",
+          "smoke_setpoint": "Optional. Needs a smoke generator switch. The generator then works as a thermostat on the control sensor: on when the temperature is more than the margin below the target, off when it reaches the target. 0 keeps the simple limit behavior.",
+          "smoke_hysteresis": "How far below the target the temperature must fall before the generator switches on again."
         }
       }
     }

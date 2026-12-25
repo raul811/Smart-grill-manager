@@ -8,7 +8,7 @@ const R={};global.customElements={get:n=>R[n],define:(n,c)=>R[n]=c};global.docum
 require(require('path').join(__dirname,'..','custom_components','smart_grill_manager','frontend','smart-grill-card.js'));
 const started=new Date(Date.now()-95*60000).toISOString();
 const vals={cooking_stage:'smoking',chamber_sensor:'110',meat_1:'61',meat_2:'70',chamber_target:'120',meat_target:'93',probe_target_1:'93',probe_target_2:'74',smoke_duration:'60',planned_cook_minutes:'300',recipe:'Beef brisket',serve_at:new Date(Date.now()+4*3600e3).toISOString(),suggested_start:'unknown',profile_name:'',save_profile:'unknown',delete_profile:'unknown',lid_open:'on',notifications:'on',snooze_notifications:'unknown',test_notification:'unknown',control:'on',heater:'on',fan:'on',smoke_relay:'off',start_cook:'unknown',stop_cook:'unknown',reset_cook:'unknown',charcoal_added:'unknown'};
-const states=Object.fromEntries(Object.entries(vals).map(([k,v])=>['x.'+k,{state:v,last_updated:'1',attributes:{unit_of_measurement:/chamber|meat_|probe_target/.test(k)?'°C':undefined,started_at:k==='cooking_stage'?started:undefined,snoozed:k==='notifications'?true:undefined,snoozed_until:k==='notifications'?new Date(Date.now()+20*60000).toISOString():undefined,destinations:k==='notifications'?2:undefined,snooze_minutes:k==='notifications'?20:undefined,options:k==='recipe'?['Custom','Beef brisket']:undefined,friendly_name:'Smoker '+k}}]));
+const states=Object.fromEntries(Object.entries(vals).map(([k,v])=>['x.'+k,{state:v,last_updated:'1',attributes:{unit_of_measurement:/chamber|meat_|probe_target/.test(k)?'°C':undefined,started_at:k==='cooking_stage'?started:undefined,snoozed:k==='notifications'?true:undefined,snoozed_until:k==='notifications'?new Date(Date.now()+20*60000).toISOString():undefined,destinations:k==='notifications'?2:undefined,snooze_minutes:k==='notifications'?20:undefined,options:k==='recipe'?['Custom','Beef brisket']:undefined,friendly_name:'Smoker '+k,smoke_control_sensor:k==='control'?'smoke':undefined}}]));
 const rows=[];for(let i=0;i<30;i++)rows.push([i*2,100+i,null,40+i,40+i*0.8]);
 const c=new R['smart-grill-card']();c.setConfig({device_id:'d'});
 c.hass={language:'es',config:{unit_system:{temperature:'°C'}},devices:{d:{name:'Smoker'}},states,callService:async(...a)=>{calls.push(a)},
@@ -36,6 +36,22 @@ const wait=()=>new Promise(r=>setTimeout(r,30));
   check('mini',mroot.kids.length,'children; gauges',(mroot.kids[2].innerHTML.match(/<svg/g)||[]).length,'; buttons',mroot.kids.at(-1).kids.map(b=>b.textContent).join('|'),'; graph calls',graphCalls);
   const asMini=new R['smart-grill-card'](); asMini.setConfig({device_id:'d',layout:'minimal'}); asMini.hass=c._hass; await wait(); await wait();
   check('layout option',asMini.kids[0].kids[0].kids.length);
+  // cold smoker with only a smoke sensor and a smoke relay
+  const cv={cooking_stage:'smoking',smoke_sensor:'22',smoke_max:'30',smoke_setpoint:'25',smoke_duration:'120',recipe:'Cheese',control:'on',smoke_relay:'on',fan:'off',notifications:'on',start_cook:'unknown',stop_cook:'unknown',reset_cook:'unknown',snooze_notifications:'unknown',test_notification:'unknown'};
+  const cs=Object.fromEntries(Object.entries(cv).map(([k,v])=>['x.'+k,{state:v,last_updated:'1',attributes:{unit_of_measurement:/smoke_(sensor|max|setpoint)/.test(k)?'°C':undefined,smoke_control_sensor:k==='control'?'smoke':undefined,started_at:k==='cooking_stage'?started:undefined,friendly_name:'Cold '+k}}]));
+  const cold=new R['smart-grill-card'](); cold.setConfig({device_id:'d'});
+  cold.hass={language:'es',config:{unit_system:{temperature:'°C'}},devices:{d:{name:'Cold'}},states:cs,callService:async(...a)=>{calls.push(a)},
+    callWS:async m=>m.type==='config/entity_registry/list'?Object.keys(cv).map(k=>({platform:'smart_grill_manager',device_id:'d',config_entry_id:'E',unique_id:'E_'+k,entity_id:'x.'+k})):{cooks:[],selected:null,series:[],samples:[]}};
+  await wait(); await wait();
+  const croot=cold.kids[0].kids[0]; const cgrill=croot.kids[2].kids[1].kids[0].innerHTML; const cgauges=croot.kids[2].kids[1].kids[1].innerHTML;
+  check('cold door',(cgrill.match(/>Humo</g)||[]).length,'smoke labels;',(cgrill.match(/>Cámara</g)||[]).length,'chamber labels; extra gauges',(cgauges.match(/<svg/g)||[]).length);
+  check('cold chips',croot.kids[2].kids[1].kids[2].kids.map(k=>k.textContent).join(', '));
+  check('cold profile',croot.kids[4].kids[1].kids.map(r=>r.kids[0]&&r.kids[0].textContent).join(' | '));
+  const cbar=croot.kids[6].kids[1].kids[0]; asked.length=0; cbar.kids.find(b=>b.textContent==='Iniciar').L.click(); await wait();
+  check('cold start Q',asked.at(-1).split('\n').join(' / '));
+  // hidden sections do not appear and the graph is not requested
+  graphCalls=0; const hid=new R['smart-grill-card'](); hid.setConfig({device_id:'d',hidden_sections:['graph','notifications','sensors']}); hid.hass=c._hass; await wait(); await wait();
+  check('hidden',hid.kids[0].kids[0].kids.slice(2).map(w=>w.kids[0].textContent).join(' | '),'; graph calls',graphCalls);
   assert(out.some(l=>l.startsWith('sections')&&l.includes('Gráfica')),'sections translated');
   assert(out.some(l=>l.includes('graph select select svg path true')),'graph drawn');
   assert(out.some(l=>l.includes('Sonda de carne 2 objetivo')),'per-probe targets');
@@ -46,7 +62,13 @@ const wait=()=>new Promise(r=>setTimeout(r,30));
   assert(out.some(l=>l.startsWith('notif section ▾ Notificaciones')&&l.includes('Destinos=2')&&l.includes('En pausa hasta')),'notifications section rows');
   assert(out.some(l=>l.startsWith('mini 5 children; gauges 3')&&l.includes('Iniciar|Parar|Reiniciar')&&l.includes('graph calls 0')),'minimal card');
   assert(out.some(l=>l.startsWith('layout option 5')),'layout option');
+  assert(out.some(l=>l.startsWith('hidden ')&&l.includes('Indicadores')&&l.includes('Perfil y temperaturas')&&l.includes('Controles')&&!l.includes('Gráfica')&&!l.includes('Notificaciones')&&!l.includes('Sensores')&&l.endsWith('graph calls 0')),'hidden sections');
+  assert(out.some(l=>l.startsWith('cold door 1 smoke labels; 0 chamber labels; extra gauges 0')),'smoke gauge on the door, not duplicated');
+  assert(out.some(l=>l.startsWith('cold chips')&&l.includes('Relé de humo: sensor de humo')),'cold smoke control chip');
+  assert(out.some(l=>l.startsWith('cold profile')&&l.includes('Temperatura objetivo del humo')&&l.includes('Temperatura máxima del humo')&&!l.includes('cámara')),'cold profile rows');
+  assert(out.some(l=>l.startsWith('cold start Q')&&l.includes('Smoke now 22')&&l.includes('Smoke thermostat target: 25')&&!l.includes('Chamber now')),'cold start question');
   assert(out.some(l=>l.startsWith('chips2')&&l.includes('En pausa')),'snoozed chip');
+  assert(out.some(l=>l.startsWith('chips2')&&l.includes('Relé de humo: sensor de humo')),'smoke control chip');
   assert(out.some(l=>l.includes('snooze call button.press')),'snooze press');
   assert(out.some(l=>l.includes('bell call switch.toggle')),'bell toggle');
   console.log(out.join('\n'));console.log('CARD TESTS PASSED');

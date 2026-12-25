@@ -45,7 +45,7 @@ Smart Grill Manager monitors and, if you want, controls a **hot smoker** or a **
 
 ## Features
 
-- One device per physical smoker, either **hot** (chamber sensor and meat probes) or **cold** (chamber sensor and smoke sensor).
+- One device per physical smoker, either **hot** (chamber sensor and meat probes) or **cold** (a chamber sensor, a smoke sensor, or both).
 - **Monitoring only** or **automatic control**, switched with one entity. Safety shut-offs work in both modes.
 - Hot-smoker thermostat with hysteresis, smoke generator timer and fan control. Cold-smoker limits for chamber and smoke temperature.
 - **Cooking stages** (preheating, smoking, resting, complete) that resume after a Home Assistant restart.
@@ -97,7 +97,7 @@ Add one integration entry for each physical smoker.
 1. Enter a **name** and choose **Hot smoker** or **Cold smoker**. The type cannot be changed later.
 2. Choose the sensors.
    - **Hot smoker:** the chamber temperature sensor (required) and one or more meat probes (optional).
-   - **Cold smoker:** the chamber temperature sensor (required) and a smoke temperature sensor (optional).
+   - **Cold smoker:** a chamber temperature sensor, a smoke temperature sensor, or both. Choose at least one.
 3. Choose the optional switches: heater (hot only), smoke generator and fan. Leave them empty for monitoring only.
 4. Open the entry and choose **Configure** to set targets, limits and notifications. Every field has a description.
 
@@ -111,12 +111,32 @@ Each smoker has an **Automatic control** switch.
 |---|---|---|
 | Alerts, estimates, history, graphs | Yes | Yes |
 | Heater thermostat (hot) | Never switched | Holds the chamber target while preheating and smoking |
-| Smoke generator | Never switched on | Runs while smoking, off at the smoke time or a temperature limit, back on 3°C below the limit |
+| Smoke generator | Never switched on | Runs while smoking, off at the smoke time or the control sensor's limit, back on 3°C below the limit |
 | Fan | Never switched on | Runs while preheating and smoking |
 | Safety shut-offs | Yes | Yes |
 | The smoker's own switches in Home Assistant | Refuse to turn on | Work |
 
 Switching control off switches the heater, smoke generator and fan off immediately. Control only acts while a cook is running.
+
+### Cold smoker sensors and the smoke generator
+
+A cold smoker needs **at least one** sensor: a chamber sensor, a smoke sensor, or both. A smoke sensor plus a smoke generator switch is enough.
+
+One sensor decides when the smoke generator runs. Choose it with **Smoke control sensor** in **Configure** (shown only when you have both sensors):
+
+| Setting | The generator follows |
+|---|---|
+| Automatic (default) | The smoke sensor if you have one, otherwise the chamber sensor |
+| Smoke sensor | The smoke sensor |
+| Chamber sensor | The chamber sensor |
+
+With a single sensor, that sensor controls it.
+
+**Limit mode (default).** The generator runs while the controlling sensor is below its limit (**Maximum smoke temperature** or **Maximum chamber temperature**) and starts again 3°C below it.
+
+**Thermostat mode (optional).** If a smoke generator switch is set up, **Smoke target temperature** appears in **Configure** (and as a number on the card). Set it above 0 and the generator works as a thermostat on the controlling sensor: it switches on when the temperature is more than **Smoke thermostat margin** (default 2°C) below the target, and off when it reaches the target. A target above the limit is held to the limit. 0 keeps the limit mode. Profiles you save include the target; the built-in profiles leave it as you set it.
+
+In both modes, an unavailable or frozen controlling sensor keeps the generator off and raises an alarm, and Start is refused. The other sensor still raises alarms but does not switch the generator, except that a smoke reading above **Maximum smoke temperature** always switches it off. The card shows which sensor the generator follows. Hot smokers are unchanged.
 
 ## Dashboard card
 
@@ -133,10 +153,11 @@ device_id: <your smoker's device id>
 title: Garden Smoker                   # optional
 layout: full                           # full or minimal
 disable_animation: false               # true stops the moving smoke
-collapsed_sections: [sensors]          # sections that start hidden (full layout)
+collapsed_sections: [sensors]          # sections that start closed (full layout)
+hidden_sections: [graph, notifications] # sections that do not appear at all (full layout)
 ```
 
-The full card has six sections. Tap a section title to hide or show it; the card remembers your choice, and you can choose which sections start hidden in the card settings: **Gauges**, **Sensors**, **Profile and temperatures**, **Graph**, **Controls** and **Notifications**.
+The full card has six sections. Tap a section title to open or close it; the card remembers your choice. In the card settings, **Start collapsed** chooses which sections start closed, and **Hide sections** removes the sections you never want from the card completely (hiding Gauges also hides the status chips): **Gauges**, **Sensors**, **Profile and temperatures**, **Graph**, **Controls** and **Notifications**.
 
 - **Gauges.** The chamber gauge sits on the smoker's door; each meat probe and the smoke sensor have their own. A tick marks the target. Status chips show control mode, heater, smoke, fan, lid open, stall, safety trips, and when notifications are off or snoozed.
 - **Sensors.** Every sensor of the smoker. Tap a row for its details.
@@ -210,7 +231,7 @@ Names depend on your device name. Entities are created according to smoker type 
 | Sensors | Chamber, smoke and meat probe temperatures, **Cooking stage**, **Estimated time remaining**, **Estimated completion**, **Smoke time remaining**, **Suggested start time**, **Cook history**, charcoal time and refill time (when enabled) |
 | Binary sensors | **Safety trip**, **Probe problem**, **Meat stall**, **Lid open** (hot) |
 | Switches | **Automatic control**, **Notifications**, and proxies for the heater, smoke generator and fan |
-| Numbers | Hot: chamber target, meat target, **Meat probe N target**, smoke duration, planned cook time. Cold: maximum chamber temperature, maximum smoke temperature, smoke duration |
+| Numbers | Hot: chamber target, meat target, **Meat probe N target**, smoke duration, planned cook time. Cold: maximum chamber temperature and maximum smoke temperature (for the sensors you have), smoke duration, and **Smoke target temperature** (with a smoke generator switch) |
 | Selects | **Cooking profile**, meat type (hot) |
 | Buttons | Start, Stop, Reset, **Save profile**, **Delete profile**, **Snooze notifications**, **Send test notification**, Charcoal added (when enabled) |
 | Text | **Cook notes**, **Profile name** |
@@ -225,6 +246,7 @@ Open **Configure**. Temperatures are in °C and durations in minutes.
 | Chamber target | 110 | Hot. Heater setpoint with automatic control |
 | Meat core target | 74 | Hot. Used by every probe without its own target |
 | Minimum / maximum chamber temperature | 0 / 140 (hot), 0 / 40 (cold) | Alarm and safety limits |
+| Smoke target temperature / margin | 0 (off) / 2 | Cold smoker thermostat for the smoke generator |
 | Maximum smoke temperature | 60 (hot), 30 (cold) | Needs a smoke sensor |
 | Cooking, smoke, rest duration | 0 | 0 disables. Smoke duration switches the smoke generator off |
 | Planned cook time | 0 | Planning only |

@@ -1,6 +1,6 @@
 """Editable temperature and time settings."""
 from homeassistant.components.number import NumberDeviceClass, NumberEntity, NumberMode
-from .const import DEFAULTS, COLD_DEFAULTS, MODE_COLD, CONF_MEAT_SENSORS
+from .const import DEFAULTS, COLD_DEFAULTS, MODE_COLD, CONF_MEAT_SENSORS, CONF_CHAMBER_SENSOR, CONF_SMOKE_SENSOR, CONF_SMOKE_RELAY
 from .entity import GrillEntity
 
 HOT = [
@@ -9,15 +9,19 @@ HOT = [
     ("smoke_duration", "Smoke duration", 0, 10080, 5, "min"),
     ("planned_cook_minutes", "Planned cook time", 0, 2880, 5, "min"),
 ]
-COLD = [
-    ("chamber_max", "Maximum chamber temperature", 0, 50, 1, "°C"),
-    ("smoke_max", "Maximum smoke temperature", 0, 60, 1, "°C"),
-    ("smoke_duration", "Smoke duration", 0, 10080, 5, "min"),
-]
+SMOKE_SETPOINT = ("smoke_setpoint", "Smoke target temperature", 0, 60, 1, "°C")
 
 async def async_setup_entry(hass, entry, async_add_entities):
     if entry.data.get("mode") == MODE_COLD:
-        items = COLD
+        # Only what this smoker has: limits for the sensors it uses, and a thermostat target if it has a relay.
+        items = []
+        if entry.data.get(CONF_CHAMBER_SENSOR):
+            items.append(("chamber_max", "Maximum chamber temperature", 0, 50, 1, "°C"))
+        if entry.data.get(CONF_SMOKE_SENSOR):
+            items.append(("smoke_max", "Maximum smoke temperature", 0, 60, 1, "°C"))
+        items.append(("smoke_duration", "Smoke duration", 0, 10080, 5, "min"))
+        if entry.data.get(CONF_SMOKE_RELAY):
+            items.append(SMOKE_SETPOINT)
     else:
         items = HOT + [(f"probe_target_{i}", f"Meat probe {i} target", 0, 110, 0.5, "°C")
                        for i in range(1, len(entry.data.get(CONF_MEAT_SENSORS, [])) + 1)]

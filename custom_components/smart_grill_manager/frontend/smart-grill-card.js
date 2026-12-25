@@ -8,7 +8,7 @@ const ROWS = [
 ];
 const COLD_HIDDEN = ["meat_stall", "estimated_time_remaining", "estimated_completion", "charcoal_time_remaining"];
 const SECTIONS = [["gauges", "Gauges"], ["sensors", "Sensors"], ["profile", "Profile and temperatures"], ["graph", "Graph"], ["controls", "Controls"], ["notifications", "Notifications"]];
-const I18N = {"es": {"Gauges": "Indicadores", "Sensors": "Sensores", "Profile and temperatures": "Perfil y temperaturas", "Graph": "Gráfica", "Controls": "Controles", "Cooking profile": "Perfil de cocción", "Chamber target": "Objetivo de la cámara", "Meat target": "Objetivo de la carne", "Smoke duration": "Duración del humo", "Planned cook time": "Tiempo de cocción previsto", "Maximum chamber temperature": "Temperatura máxima de la cámara", "Maximum smoke temperature": "Temperatura máxima del humo", "Serve at": "Servir a las", "Start by": "Empezar a las", "Clear": "Borrar", "Profile name": "Nombre del perfil", "Save profile": "Guardar perfil", "Delete profile": "Eliminar perfil", "Start": "Iniciar", "Stop": "Parar", "Reset": "Reiniciar", "Charcoal added": "Carbón añadido", "Switch to monitoring only": "Cambiar a solo monitorización", "Switch to automatic control": "Cambiar a control automático", "Automatic control": "Control automático", "Monitoring only": "Solo monitorización", "Heater": "Calentador", "Smoke": "Humo", "Fan": "Ventilador", "on": "encendido", "off": "apagado", "Meat stall": "Estancamiento", "Safety trip": "Disparo de seguridad", "Lid open": "Tapa abierta", "Chamber": "Cámara", "Meat": "Carne", "Meat probe": "Sonda de carne", "target": "objetivo", "No graph data yet.": "Aún no hay datos para la gráfica.", "idle": "inactivo", "preheating": "precalentando", "smoking": "ahumando", "resting": "reposo", "complete": "completado", "Cook": "Cocción", "Notifications off": "Notificaciones desactivadas", "Snoozed": "En pausa", "Turn notifications off": "Desactivar notificaciones", "Turn notifications on": "Activar notificaciones", "Snooze": "Pausar", "Send test": "Enviar prueba", "Notifications": "Notificaciones", "Resume": "Reanudar", "Snoozed until": "En pausa hasta", "Destinations": "Destinos"}, "fr": {"Gauges": "Jauges", "Sensors": "Capteurs", "Profile and temperatures": "Profil et températures", "Graph": "Courbe", "Controls": "Commandes", "Cooking profile": "Profil de cuisson", "Chamber target": "Cible de l'enceinte", "Meat target": "Cible de la viande", "Smoke duration": "Durée de fumée", "Planned cook time": "Durée de cuisson prévue", "Maximum chamber temperature": "Température max. de l'enceinte", "Maximum smoke temperature": "Température max. de la fumée", "Serve at": "Servir à", "Start by": "Commencer à", "Clear": "Effacer", "Profile name": "Nom du profil", "Save profile": "Enregistrer le profil", "Delete profile": "Supprimer le profil", "Start": "Démarrer", "Stop": "Arrêter", "Reset": "Réinitialiser", "Charcoal added": "Charbon ajouté", "Switch to monitoring only": "Passer en surveillance seule", "Switch to automatic control": "Passer en contrôle automatique", "Automatic control": "Contrôle automatique", "Monitoring only": "Surveillance seule", "Heater": "Chauffage", "Smoke": "Fumée", "Fan": "Ventilateur", "on": "activé", "off": "désactivé", "Meat stall": "Plateau de la viande", "Safety trip": "Déclenchement de sécurité", "Lid open": "Couvercle ouvert", "Chamber": "Enceinte", "Meat": "Viande", "Meat probe": "Sonde de viande", "target": "cible", "No graph data yet.": "Pas encore de données pour la courbe.", "idle": "inactif", "preheating": "préchauffage", "smoking": "fumage", "resting": "repos", "complete": "terminé", "Cook": "Cuisson", "Notifications off": "Notifications désactivées", "Snoozed": "En veille", "Turn notifications off": "Désactiver les notifications", "Turn notifications on": "Activer les notifications", "Snooze": "Mettre en veille", "Send test": "Envoyer un test", "Notifications": "Notifications", "Resume": "Reprendre", "Snoozed until": "En veille jusqu'à", "Destinations": "Destinations"}, "de": {"Gauges": "Anzeigen", "Sensors": "Sensoren", "Profile and temperatures": "Profil und Temperaturen", "Graph": "Verlauf", "Controls": "Steuerung", "Cooking profile": "Garprofil", "Chamber target": "Ziel der Kammer", "Meat target": "Ziel des Fleischs", "Smoke duration": "Rauchdauer", "Planned cook time": "Geplante Garzeit", "Maximum chamber temperature": "Maximale Kammertemperatur", "Maximum smoke temperature": "Maximale Rauchtemperatur", "Serve at": "Servieren um", "Start by": "Starten um", "Clear": "Löschen", "Profile name": "Profilname", "Save profile": "Profil speichern", "Delete profile": "Profil löschen", "Start": "Start", "Stop": "Stopp", "Reset": "Zurücksetzen", "Charcoal added": "Kohle nachgelegt", "Switch to monitoring only": "Nur Überwachung", "Switch to automatic control": "Automatische Steuerung aktivieren", "Automatic control": "Automatische Steuerung", "Monitoring only": "Nur Überwachung", "Heater": "Heizung", "Smoke": "Rauch", "Fan": "Lüfter", "on": "an", "off": "aus", "Meat stall": "Garstillstand", "Safety trip": "Sicherheitsabschaltung", "Lid open": "Deckel offen", "Chamber": "Kammer", "Meat": "Fleisch", "Meat probe": "Fleischthermometer", "target": "Ziel", "No graph data yet.": "Noch keine Verlaufsdaten.", "idle": "Leerlauf", "preheating": "Vorheizen", "smoking": "Räuchern", "resting": "Ruhen", "complete": "Fertig", "Cook": "Garvorgang", "Notifications off": "Benachrichtigungen aus", "Snoozed": "Stummgeschaltet", "Turn notifications off": "Benachrichtigungen ausschalten", "Turn notifications on": "Benachrichtigungen einschalten", "Snooze": "Stummschalten", "Send test": "Test senden", "Notifications": "Benachrichtigungen", "Resume": "Fortsetzen", "Snoozed until": "Stumm bis", "Destinations": "Ziele"}, "it": {"Gauges": "Indicatori", "Sensors": "Sensori", "Profile and temperatures": "Profilo e temperature", "Graph": "Grafico", "Controls": "Controlli", "Cooking profile": "Profilo di cottura", "Chamber target": "Obiettivo della camera", "Meat target": "Obiettivo della carne", "Smoke duration": "Durata del fumo", "Planned cook time": "Tempo di cottura previsto", "Maximum chamber temperature": "Temperatura massima della camera", "Maximum smoke temperature": "Temperatura massima del fumo", "Serve at": "Servire alle", "Start by": "Iniziare alle", "Clear": "Cancella", "Profile name": "Nome del profilo", "Save profile": "Salva profilo", "Delete profile": "Elimina profilo", "Start": "Avvia", "Stop": "Ferma", "Reset": "Reset", "Charcoal added": "Carbone aggiunto", "Switch to monitoring only": "Passa al solo monitoraggio", "Switch to automatic control": "Passa al controllo automatico", "Automatic control": "Controllo automatico", "Monitoring only": "Solo monitoraggio", "Heater": "Riscaldatore", "Smoke": "Fumo", "Fan": "Ventola", "on": "acceso", "off": "spento", "Meat stall": "Stallo della carne", "Safety trip": "Intervento di sicurezza", "Lid open": "Coperchio aperto", "Chamber": "Camera", "Meat": "Carne", "Meat probe": "Sonda carne", "target": "obiettivo", "No graph data yet.": "Ancora nessun dato per il grafico.", "idle": "inattivo", "preheating": "preriscaldamento", "smoking": "affumicatura", "resting": "riposo", "complete": "completato", "Cook": "Cottura", "Notifications off": "Notifiche disattivate", "Snoozed": "In pausa", "Turn notifications off": "Disattiva notifiche", "Turn notifications on": "Attiva notifiche", "Snooze": "Metti in pausa", "Send test": "Invia prova", "Notifications": "Notifiche", "Resume": "Riprendi", "Snoozed until": "In pausa fino alle", "Destinations": "Destinazioni"}, "pt": {"Gauges": "Indicadores", "Sensors": "Sensores", "Profile and temperatures": "Perfil e temperaturas", "Graph": "Gráfico", "Controls": "Controlos", "Cooking profile": "Perfil de cozedura", "Chamber target": "Alvo da câmara", "Meat target": "Alvo da carne", "Smoke duration": "Duração do fumo", "Planned cook time": "Tempo de cozedura previsto", "Maximum chamber temperature": "Temperatura máxima da câmara", "Maximum smoke temperature": "Temperatura máxima do fumo", "Serve at": "Servir às", "Start by": "Começar às", "Clear": "Limpar", "Profile name": "Nome do perfil", "Save profile": "Guardar perfil", "Delete profile": "Eliminar perfil", "Start": "Iniciar", "Stop": "Parar", "Reset": "Repor", "Charcoal added": "Carvão adicionado", "Switch to monitoring only": "Mudar para só monitorização", "Switch to automatic control": "Mudar para controlo automático", "Automatic control": "Controlo automático", "Monitoring only": "Só monitorização", "Heater": "Aquecedor", "Smoke": "Fumo", "Fan": "Ventoinha", "on": "ligado", "off": "desligado", "Meat stall": "Estagnação da carne", "Safety trip": "Disparo de segurança", "Lid open": "Tampa aberta", "Chamber": "Câmara", "Meat": "Carne", "Meat probe": "Sonda de carne", "target": "alvo", "No graph data yet.": "Ainda sem dados para o gráfico.", "idle": "inativo", "preheating": "a pré-aquecer", "smoking": "a defumar", "resting": "repouso", "complete": "concluído", "Cook": "Cozedura", "Notifications off": "Notificações desativadas", "Snoozed": "Adiadas", "Turn notifications off": "Desativar notificações", "Turn notifications on": "Ativar notificações", "Snooze": "Adiar", "Send test": "Enviar teste", "Notifications": "Notificações", "Resume": "Retomar", "Snoozed until": "Adiadas até", "Destinations": "Destinos"}};
+const I18N = {"es": {"Gauges": "Indicadores", "Sensors": "Sensores", "Profile and temperatures": "Perfil y temperaturas", "Graph": "Gráfica", "Controls": "Controles", "Cooking profile": "Perfil de cocción", "Chamber target": "Objetivo de la cámara", "Meat target": "Objetivo de la carne", "Smoke duration": "Duración del humo", "Planned cook time": "Tiempo de cocción previsto", "Maximum chamber temperature": "Temperatura máxima de la cámara", "Maximum smoke temperature": "Temperatura máxima del humo", "Serve at": "Servir a las", "Start by": "Empezar a las", "Clear": "Borrar", "Profile name": "Nombre del perfil", "Save profile": "Guardar perfil", "Delete profile": "Eliminar perfil", "Start": "Iniciar", "Stop": "Parar", "Reset": "Reiniciar", "Charcoal added": "Carbón añadido", "Switch to monitoring only": "Cambiar a solo monitorización", "Switch to automatic control": "Cambiar a control automático", "Automatic control": "Control automático", "Monitoring only": "Solo monitorización", "Heater": "Calentador", "Smoke": "Humo", "Fan": "Ventilador", "on": "encendido", "off": "apagado", "Meat stall": "Estancamiento", "Safety trip": "Disparo de seguridad", "Lid open": "Tapa abierta", "Chamber": "Cámara", "Meat": "Carne", "Meat probe": "Sonda de carne", "target": "objetivo", "No graph data yet.": "Aún no hay datos para la gráfica.", "idle": "inactivo", "preheating": "precalentando", "smoking": "ahumando", "resting": "reposo", "complete": "completado", "Cook": "Cocción", "Notifications off": "Notificaciones desactivadas", "Snoozed": "En pausa", "Turn notifications off": "Desactivar notificaciones", "Turn notifications on": "Activar notificaciones", "Snooze": "Pausar", "Send test": "Enviar prueba", "Notifications": "Notificaciones", "Resume": "Reanudar", "Snoozed until": "En pausa hasta", "Destinations": "Destinos", "Smoke relay: smoke sensor": "Relé de humo: sensor de humo", "Smoke relay: chamber sensor": "Relé de humo: sensor de la cámara", "Smoke target temperature": "Temperatura objetivo del humo"}, "fr": {"Gauges": "Jauges", "Sensors": "Capteurs", "Profile and temperatures": "Profil et températures", "Graph": "Courbe", "Controls": "Commandes", "Cooking profile": "Profil de cuisson", "Chamber target": "Cible de l'enceinte", "Meat target": "Cible de la viande", "Smoke duration": "Durée de fumée", "Planned cook time": "Durée de cuisson prévue", "Maximum chamber temperature": "Température max. de l'enceinte", "Maximum smoke temperature": "Température max. de la fumée", "Serve at": "Servir à", "Start by": "Commencer à", "Clear": "Effacer", "Profile name": "Nom du profil", "Save profile": "Enregistrer le profil", "Delete profile": "Supprimer le profil", "Start": "Démarrer", "Stop": "Arrêter", "Reset": "Réinitialiser", "Charcoal added": "Charbon ajouté", "Switch to monitoring only": "Passer en surveillance seule", "Switch to automatic control": "Passer en contrôle automatique", "Automatic control": "Contrôle automatique", "Monitoring only": "Surveillance seule", "Heater": "Chauffage", "Smoke": "Fumée", "Fan": "Ventilateur", "on": "activé", "off": "désactivé", "Meat stall": "Plateau de la viande", "Safety trip": "Déclenchement de sécurité", "Lid open": "Couvercle ouvert", "Chamber": "Enceinte", "Meat": "Viande", "Meat probe": "Sonde de viande", "target": "cible", "No graph data yet.": "Pas encore de données pour la courbe.", "idle": "inactif", "preheating": "préchauffage", "smoking": "fumage", "resting": "repos", "complete": "terminé", "Cook": "Cuisson", "Notifications off": "Notifications désactivées", "Snoozed": "En veille", "Turn notifications off": "Désactiver les notifications", "Turn notifications on": "Activer les notifications", "Snooze": "Mettre en veille", "Send test": "Envoyer un test", "Notifications": "Notifications", "Resume": "Reprendre", "Snoozed until": "En veille jusqu'à", "Destinations": "Destinations", "Smoke relay: smoke sensor": "Relais de fumée : capteur de fumée", "Smoke relay: chamber sensor": "Relais de fumée : capteur de l'enceinte", "Smoke target temperature": "Température cible de la fumée"}, "de": {"Gauges": "Anzeigen", "Sensors": "Sensoren", "Profile and temperatures": "Profil und Temperaturen", "Graph": "Verlauf", "Controls": "Steuerung", "Cooking profile": "Garprofil", "Chamber target": "Ziel der Kammer", "Meat target": "Ziel des Fleischs", "Smoke duration": "Rauchdauer", "Planned cook time": "Geplante Garzeit", "Maximum chamber temperature": "Maximale Kammertemperatur", "Maximum smoke temperature": "Maximale Rauchtemperatur", "Serve at": "Servieren um", "Start by": "Starten um", "Clear": "Löschen", "Profile name": "Profilname", "Save profile": "Profil speichern", "Delete profile": "Profil löschen", "Start": "Start", "Stop": "Stopp", "Reset": "Zurücksetzen", "Charcoal added": "Kohle nachgelegt", "Switch to monitoring only": "Nur Überwachung", "Switch to automatic control": "Automatische Steuerung aktivieren", "Automatic control": "Automatische Steuerung", "Monitoring only": "Nur Überwachung", "Heater": "Heizung", "Smoke": "Rauch", "Fan": "Lüfter", "on": "an", "off": "aus", "Meat stall": "Garstillstand", "Safety trip": "Sicherheitsabschaltung", "Lid open": "Deckel offen", "Chamber": "Kammer", "Meat": "Fleisch", "Meat probe": "Fleischthermometer", "target": "Ziel", "No graph data yet.": "Noch keine Verlaufsdaten.", "idle": "Leerlauf", "preheating": "Vorheizen", "smoking": "Räuchern", "resting": "Ruhen", "complete": "Fertig", "Cook": "Garvorgang", "Notifications off": "Benachrichtigungen aus", "Snoozed": "Stummgeschaltet", "Turn notifications off": "Benachrichtigungen ausschalten", "Turn notifications on": "Benachrichtigungen einschalten", "Snooze": "Stummschalten", "Send test": "Test senden", "Notifications": "Benachrichtigungen", "Resume": "Fortsetzen", "Snoozed until": "Stumm bis", "Destinations": "Ziele", "Smoke relay: smoke sensor": "Rauchrelais: Rauchsensor", "Smoke relay: chamber sensor": "Rauchrelais: Kammersensor", "Smoke target temperature": "Zieltemperatur des Rauchs"}, "it": {"Gauges": "Indicatori", "Sensors": "Sensori", "Profile and temperatures": "Profilo e temperature", "Graph": "Grafico", "Controls": "Controlli", "Cooking profile": "Profilo di cottura", "Chamber target": "Obiettivo della camera", "Meat target": "Obiettivo della carne", "Smoke duration": "Durata del fumo", "Planned cook time": "Tempo di cottura previsto", "Maximum chamber temperature": "Temperatura massima della camera", "Maximum smoke temperature": "Temperatura massima del fumo", "Serve at": "Servire alle", "Start by": "Iniziare alle", "Clear": "Cancella", "Profile name": "Nome del profilo", "Save profile": "Salva profilo", "Delete profile": "Elimina profilo", "Start": "Avvia", "Stop": "Ferma", "Reset": "Reset", "Charcoal added": "Carbone aggiunto", "Switch to monitoring only": "Passa al solo monitoraggio", "Switch to automatic control": "Passa al controllo automatico", "Automatic control": "Controllo automatico", "Monitoring only": "Solo monitoraggio", "Heater": "Riscaldatore", "Smoke": "Fumo", "Fan": "Ventola", "on": "acceso", "off": "spento", "Meat stall": "Stallo della carne", "Safety trip": "Intervento di sicurezza", "Lid open": "Coperchio aperto", "Chamber": "Camera", "Meat": "Carne", "Meat probe": "Sonda carne", "target": "obiettivo", "No graph data yet.": "Ancora nessun dato per il grafico.", "idle": "inattivo", "preheating": "preriscaldamento", "smoking": "affumicatura", "resting": "riposo", "complete": "completato", "Cook": "Cottura", "Notifications off": "Notifiche disattivate", "Snoozed": "In pausa", "Turn notifications off": "Disattiva notifiche", "Turn notifications on": "Attiva notifiche", "Snooze": "Metti in pausa", "Send test": "Invia prova", "Notifications": "Notifiche", "Resume": "Riprendi", "Snoozed until": "In pausa fino alle", "Destinations": "Destinazioni", "Smoke relay: smoke sensor": "Relè fumo: sensore fumo", "Smoke relay: chamber sensor": "Relè fumo: sensore camera", "Smoke target temperature": "Temperatura obiettivo del fumo"}, "pt": {"Gauges": "Indicadores", "Sensors": "Sensores", "Profile and temperatures": "Perfil e temperaturas", "Graph": "Gráfico", "Controls": "Controlos", "Cooking profile": "Perfil de cozedura", "Chamber target": "Alvo da câmara", "Meat target": "Alvo da carne", "Smoke duration": "Duração do fumo", "Planned cook time": "Tempo de cozedura previsto", "Maximum chamber temperature": "Temperatura máxima da câmara", "Maximum smoke temperature": "Temperatura máxima do fumo", "Serve at": "Servir às", "Start by": "Começar às", "Clear": "Limpar", "Profile name": "Nome do perfil", "Save profile": "Guardar perfil", "Delete profile": "Eliminar perfil", "Start": "Iniciar", "Stop": "Parar", "Reset": "Repor", "Charcoal added": "Carvão adicionado", "Switch to monitoring only": "Mudar para só monitorização", "Switch to automatic control": "Mudar para controlo automático", "Automatic control": "Controlo automático", "Monitoring only": "Só monitorização", "Heater": "Aquecedor", "Smoke": "Fumo", "Fan": "Ventoinha", "on": "ligado", "off": "desligado", "Meat stall": "Estagnação da carne", "Safety trip": "Disparo de segurança", "Lid open": "Tampa aberta", "Chamber": "Câmara", "Meat": "Carne", "Meat probe": "Sonda de carne", "target": "alvo", "No graph data yet.": "Ainda sem dados para o gráfico.", "idle": "inativo", "preheating": "a pré-aquecer", "smoking": "a defumar", "resting": "repouso", "complete": "concluído", "Cook": "Cozedura", "Notifications off": "Notificações desativadas", "Snoozed": "Adiadas", "Turn notifications off": "Desativar notificações", "Turn notifications on": "Ativar notificações", "Snooze": "Adiar", "Send test": "Enviar teste", "Notifications": "Notificações", "Resume": "Retomar", "Snoozed until": "Adiadas até", "Destinations": "Destinos", "Smoke relay: smoke sensor": "Relé de fumo: sensor de fumo", "Smoke relay: chamber sensor": "Relé de fumo: sensor da câmara", "Smoke target temperature": "Temperatura alvo do fumo"}};
 const COLORS = ["#FF6D00", "#42A5F5", "#66BB6A", "#AB47BC", "#FFCA28", "#26C6DA", "#EC407A", "#8D6E63"];
 const CSS = `
 .sg{padding:0 16px 16px}
@@ -161,7 +161,7 @@ class SmartGrillCard extends HTMLElement {
     const probeKeys = Object.keys(this._entities).filter((k) => /^probe_target_\d+$/.test(k))
       .sort((x, y) => parseInt(x.slice(13), 10) - parseInt(y.slice(13), 10));
     const numbers = cold
-      ? [["chamber_max", t("Maximum chamber temperature")], ["smoke_max", t("Maximum smoke temperature")], ["smoke_duration", t("Smoke duration")]]
+      ? [["chamber_max", t("Maximum chamber temperature")], ["smoke_max", t("Maximum smoke temperature")], ["smoke_duration", t("Smoke duration")], ["smoke_setpoint", t("Smoke target temperature")]]
       : [["chamber_target", t("Chamber target")], ["meat_target", t("Meat target")],
          ...probeKeys.map((k) => [k, `${t("Meat probe")} ${k.slice(13)} ${t("target")}`]),
          ["smoke_duration", t("Smoke duration")], ["planned_cook_minutes", t("Planned cook time")]];
@@ -351,6 +351,9 @@ class SmartGrillCard extends HTMLElement {
     const active = stage === "preheating" || stage === "smoking";
     const chamberTarget = cold ? null : this._numC("chamber_target");
     const smokeMax = this._numC("smoke_max");
+    const smokeSource = (this._state("control") || { attributes: {} }).attributes.smoke_control_sensor;
+    const setpoint = cold ? this._numC("smoke_setpoint") : null;
+    const hasChamber = !!this._entities.chamber_sensor;
     const meatTarget = cold ? null : this._numC("meat_target");
 
     const card = document.createElement("ha-card");
@@ -373,12 +376,22 @@ class SmartGrillCard extends HTMLElement {
     const ch = this._celsius("chamber_sensor");
     const cmax = cold ? 50 : Math.max(200, Math.ceil(((chamberTarget || 110) * 1.6) / 50) * 50);
     const minimal = this._config.layout === "minimal";
+    const chamberTick = cold ? (smokeSource === "chamber" && setpoint > 0 ? setpoint : null) : chamberTarget;
     const chamberArgs = {
-      value: ch.c, min: 0, max: cmax, target: chamberTarget,
+      value: ch.c, min: 0, max: cmax, target: chamberTick,
       color: ch.c == null ? "#999" : chamberColor(ch.c, chamberTarget, cold),
       label: this._t("Chamber"), text: ch.text,
     };
-    const chamber = gauge({ ...chamberArgs, light: true });
+    // A smoker without a chamber sensor shows the smoke gauge on its door instead.
+    let smokeArgs = null;
+    if (this._state("smoke_sensor")) {
+      const sm = this._celsius("smoke_sensor");
+      const tick = smokeSource === "smoke" && setpoint > 0 ? Math.min(setpoint, smokeMax ?? setpoint) : smokeMax;
+      const color = sm.c == null ? "#999" : smokeMax == null ? "#42A5F5" : sm.c <= smokeMax * 0.85 ? "#43A047" : sm.c <= smokeMax ? "#FB8C00" : "#E53935";
+      smokeArgs = { value: sm.c, min: 0, max: Math.max(60, Math.ceil(((smokeMax || 30) * 1.5) / 10) * 10), target: tick, color, label: this._t("Smoke"), text: sm.text };
+    }
+    const doorArgs = hasChamber || !smokeArgs ? chamberArgs : smokeArgs;
+    const chamber = gauge({ ...doorArgs, light: true });
     const grill = document.createElement("div");
     grill.innerHTML = `<svg class="sg-grill ${active ? (this._config.disable_animation ? "sg-still" : "sg-on") : ""}" viewBox="0 0 360 345" role="img" aria-label="Smoker">
       <circle class="sg-puff" cx="268" cy="38" r="7" fill="#CFD8DC"/><circle class="sg-puff" cx="280" cy="24" r="9" fill="#CFD8DC"/><circle class="sg-puff" cx="264" cy="8" r="11" fill="#CFD8DC"/>
@@ -401,13 +414,10 @@ class SmartGrillCard extends HTMLElement {
         color: m.c == null ? "#999" : meatColor(m.c, this._numC(`probe_target_${i + 1}`) ?? meatTarget), label: `${this._t("Meat")} ${i + 1}`, text: m.text, light: false,
       })}</svg>`;
     }).join("");
-    if (this._state("smoke_sensor")) {
-      const sm = this._celsius("smoke_sensor");
-      const color = sm.c == null ? "#999" : smokeMax == null ? "#42A5F5" : sm.c <= smokeMax * 0.85 ? "#43A047" : sm.c <= smokeMax ? "#FB8C00" : "#E53935";
-      gauges.innerHTML += `<svg viewBox="0 0 200 170">${gauge({ value: sm.c, min: 0, max: Math.max(60, Math.ceil(((smokeMax || 30) * 1.5) / 10) * 10), target: smokeMax, color, label: this._t("Smoke"), text: sm.text, light: false })}</svg>`;
-    }
+    if (smokeArgs && hasChamber) gauges.innerHTML += `<svg viewBox="0 0 200 170">${gauge({ ...smokeArgs, light: false })}</svg>`;
+
     // The minimal layout has no grill drawing: the chamber is the first gauge.
-    if (minimal) gauges.innerHTML = `<svg viewBox="0 0 200 170">${gauge({ ...chamberArgs, light: false })}</svg>` + gauges.innerHTML;
+    if (minimal) gauges.innerHTML = `<svg viewBox="0 0 200 170">${gauge({ ...doorArgs, light: false })}</svg>` + gauges.innerHTML;
 
     // Status chips.
     const chips = document.createElement("div");
@@ -415,6 +425,9 @@ class SmartGrillCard extends HTMLElement {
     const chip = (text, on) => { const c = document.createElement("span"); c.className = "sg-chip" + (on ? " on" : ""); c.textContent = text; chips.append(c); };
     const control = this._state("control");
     if (control) chip(this._t(control.state === "on" ? "Automatic control" : "Monitoring only"), control.state === "on");
+    if (control && control.attributes.smoke_control_sensor) {
+      chip(this._t(control.attributes.smoke_control_sensor === "smoke" ? "Smoke relay: smoke sensor" : "Smoke relay: chamber sensor"), false);
+    }
     for (const [key, label] of [["heater", "Heater"], ["smoke_relay", "Smoke"], ["fan", "Fan"]]) {
       const s = this._state(key);
       if (s) chip(`${this._t(label)} ${this._t(s.state === "on" ? "on" : "off")}`, s.state === "on");
@@ -430,11 +443,12 @@ class SmartGrillCard extends HTMLElement {
     if (trip && trip.state === "on") chip(this._t("Safety trip"), true);
 
     root.append(style, head);
+    const hiddenSections = this._config.hidden_sections || [];
     const sec = {};
     if (!minimal) {
       for (const [key, label] of SECTIONS) sec[key] = this._section(key, label);
       sec.gauges.body.append(grill, gauges, chips);
-      this._graph(sec.graph.body);
+      if (!hiddenSections.includes("graph")) this._graph(sec.graph.body);
     }
 
     if (!minimal && this._config.show_entities !== false) {
@@ -476,15 +490,23 @@ class SmartGrillCard extends HTMLElement {
     const controlOn = control && control.state === "on";
     const plans = {
       start_cook: () => {
-        if (this._state("chamber_sensor") && this._num("chamber_sensor") == null) {
-          return { skip: `Cannot start ${name}: the chamber sensor is unavailable. Check the sensor first.` };
+        const source = cold && smokeSource === "smoke" ? "smoke_sensor" : "chamber_sensor";
+        if (this._state(source) && this._num(source) == null) {
+          return { skip: `Cannot start ${name}: the ${source === "smoke_sensor" ? "smoke" : "chamber"} sensor is unavailable. Check the sensor first.` };
         }
         const lines = [`Start cooking on ${name}?`, `${cold ? "Cold" : "Hot"} smoker, profile: ${profileName()}.`];
-        const chamber = fmt("chamber_sensor");
         if (cold) {
-          lines.push(`Chamber now ${chamber || "unknown"}. Limits: chamber ${fmt("chamber_max") || "not set"}, smoke ${fmt("smoke_max") || "not set"}.`);
+          const now = [];
+          if (this._state("chamber_sensor")) now.push(`Chamber now ${fmt("chamber_sensor") || "unknown"}`);
+          if (this._state("smoke_sensor")) now.push(`Smoke now ${fmt("smoke_sensor") || "unknown"}`);
+          if (now.length) lines.push(now.join(". ") + ".");
+          const limits = [];
+          if (fmt("chamber_max")) limits.push(`chamber ${fmt("chamber_max")}`);
+          if (fmt("smoke_max")) limits.push(`smoke ${fmt("smoke_max")}`);
+          lines.push(`Limits: ${limits.join(", ") || "not set"}.`);
+          if (this._num("smoke_setpoint") > 0) lines.push(`Smoke thermostat target: ${fmt("smoke_setpoint")}.`);
         } else {
-          lines.push(`Chamber now ${chamber || "unknown"}, target ${fmt("chamber_target") || "not set"}. Meat target ${fmt("meat_target") || "not set"}.`);
+          lines.push(`Chamber now ${fmt("chamber_sensor") || "unknown"}, target ${fmt("chamber_target") || "not set"}. Meat target ${fmt("meat_target") || "not set"}.`);
         }
         const smokeTime = this._num("smoke_duration");
         if (smokeTime > 0) lines.push(`Smoke time: ${smokeTime} min.`);
@@ -608,7 +630,7 @@ class SmartGrillCard extends HTMLElement {
     } else {
       this._profile(sec.profile.body, cold, act, toast);
       sec.controls.body.append(bar);
-      for (const [key] of SECTIONS) root.append(sec[key].wrap);
+      for (const [key] of SECTIONS) if (!hiddenSections.includes(key)) root.append(sec[key].wrap);
     }
     card.append(root);
     this.replaceChildren(card);
@@ -627,13 +649,14 @@ class SmartGrillCardEditor extends HTMLElement {
     if (!this._hass || !this._config) return;
     if (!this._form) {
       this._form = document.createElement("ha-form");
-      const labels = { device_id: "Smoker", layout: "Layout", title: "Card title", collapsed_sections: "Start collapsed", disable_animation: "Disable animation" };
+      const labels = { device_id: "Smoker", layout: "Layout", title: "Card title", collapsed_sections: "Start collapsed", hidden_sections: "Hide sections", disable_animation: "Disable animation" };
       const help = {
         layout: "Full shows every section. Minimal shows the gauges, status and the Start, Stop and Reset buttons.",
         device_id: "The hot or cold smoker this card shows and controls.",
         title: "Optional. Leave empty to use the smoker's name.",
         disable_animation: "Stop the moving smoke on the grill drawing. Always off when the device asks for reduced motion.",
-        collapsed_sections: "Sections that start hidden. You can still open or close each one on the card.",
+        collapsed_sections: "Sections that start closed. You can still open or close each one on the card.",
+        hidden_sections: "Sections that do not appear on the card at all. A hidden Gauges section also hides the status chips.",
       };
       this._form.computeLabel = (s) => labels[s.name] || s.name;
       this._form.computeHelper = (s) => help[s.name] || "";
@@ -644,13 +667,14 @@ class SmartGrillCardEditor extends HTMLElement {
     }
     this._form.hass = this._hass;
     const mini = String(this._config.type || "").includes("mini");
-    this._form.data = { layout: mini ? "minimal" : "full", collapsed_sections: [], ...this._config };
+    this._form.data = { layout: mini ? "minimal" : "full", collapsed_sections: [], hidden_sections: [], ...this._config };
     this._form.schema = [
       { name: "device_id", required: true, selector: { device: { integration: DOMAIN } } },
       { name: "layout", selector: { select: { mode: "dropdown", options: [{ value: "full", label: "Full" }, { value: "minimal", label: "Minimal" }] } } },
       { name: "title", selector: { text: {} } },
       { name: "disable_animation", selector: { boolean: {} } },
       { name: "collapsed_sections", selector: { select: { multiple: true, options: SECTIONS.map(([value, label]) => ({ value, label })) } } },
+      { name: "hidden_sections", selector: { select: { multiple: true, options: SECTIONS.map(([value, label]) => ({ value, label })) } } },
     ];
   }
 }

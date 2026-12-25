@@ -54,7 +54,7 @@ COLD_RECIPES = {
 DEFAULTS = {
     "chamber_target": 110.0, "smoke_target": 35.0, "meat_target": 74.0,
     "chamber_min": 0.0, "chamber_max": 140.0, "smoke_min": 0.0, "smoke_max": 60.0,
-    "cook_duration": 0, "smoke_duration": 0, "rest_duration": 0,
+    "cook_duration": 0, "smoke_duration": 0, "smoke_control_sensor": "auto", "smoke_setpoint": 0.0, "smoke_hysteresis": 2.0, "rest_duration": 0,
     "notifications": True, "notify_service": "", "notify_snooze_minutes": 15,
     "notify_cook_events": True, "notify_companion": [],
     "notify_temperature": True, "notify_stage": True, "notify_relay": True,
